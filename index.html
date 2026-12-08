@@ -944,7 +944,2144 @@
         banner.classList.add('hidden');
       }
 
-      if (state.bookings.length > 0) {
+      if (state.bookings.length > 0) {<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zaal.mn — Спорт Заал Захиалгын Апп</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0.6;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#060913] min-h-screen flex items-center justify-center p-0 sm:p-4 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Mobile Device Frame -->
+    <div id="phone-frame" class="relative w-full sm:w-[395px] h-screen sm:h-[844px] sm:max-h-[94vh] bg-[#F8FAFC] sm:rounded-[48px] sm:border-[8px] sm:border-[#161E2E] shadow-[0_25px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col">
+
+        <!-- Top Status Bar -->
+        <div class="bg-[#0E1726] text-white px-6 pt-3 pb-1.5 flex items-center justify-between text-[12px] font-bold select-none shrink-0 z-30">
+            <span class="tracking-tight">09:41</span>
+
+            <!-- Dynamic Island Pill -->
+            <div class="w-24 h-6 bg-black rounded-full flex items-center justify-end pr-2.5 shadow-inner border border-white/5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
+            </div>
+
+            <!-- Signal, Wi-Fi & Battery -->
+            <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.3 16.4 10.6 16 12 16s2.7.4 3.5 1.1l1.4-1.4C15.7 14.6 13.9 14 12 14s-3.7.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.2 13 9.5 12 12 12s4.8 1 6.3 2.3l1.4-1.4C17.8 11.1 15 10 12 10s-5.8 1.1-7.7 2.9zm-2.9-2.8l1.4 1.4C5.2 9.9 8.4 8.5 12 8.5s6.8 1.4 9.2 3.6l1.4-1.4C19.8 8.1 16.1 6.5 12 6.5s-7.8 1.6-10.6 4.2z"/>
+                </svg>
+                <div class="flex items-center gap-0.5 border border-white/70 rounded-[4px] px-1 py-[1px]">
+                    <div class="w-4 h-2 bg-emerald-400 rounded-[1.5px]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification Banner -->
+        <div id="toast-banner" class="hidden absolute top-14 left-4 right-4 z-50 bg-[#0E1726] text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-500/40 flex items-center gap-2.5 animate-fade-in">
+            <span class="w-6 h-6 rounded-full bg-[#059669] flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+            </span>
+            <p id="toast-message" class="text-xs font-semibold leading-snug flex-1"></p>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden relative">
+
+            <!-- ==================== TAB 1: HOME (НҮҮР) ==================== -->
+            <div id="view-home" class="flex-1 flex flex-col overflow-hidden bg-white">
+                <header class="bg-[#0E1726] text-white px-5 pt-2 pb-5 rounded-b-[28px] shadow-md shrink-0 z-20">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                            <span class="text-emerald-400 text-sm">📍</span>
+                            <span>zaal.mn • Улаанбаатар хот</span>
+                        </div>
+
+                        <button onclick="toggleNotificationsModal()" class="relative w-10 h-10 rounded-full bg-[#1E293B] hover:bg-slate-700 flex items-center justify-center transition-colors" aria-label="Мэдэгдэл">
+                            <i data-lucide="bell" class="w-4 h-4 text-slate-200"></i>
+                            <span id="notif-dot" class="w-2.5 h-2.5 rounded-full bg-orange-500 ring-2 ring-[#0E1726] absolute top-2 right-2.5"></span>
+                        </button>
+                    </div>
+
+                    <h1 id="greeting-title" class="text-[22px] font-extrabold tracking-tight mt-1 text-white">
+                        Сайн уу, Хосбаяр <span class="inline-block">👋</span>
+                    </h1>
+
+                    <!-- Search Box -->
+                    <div class="relative mt-3.5">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            oninput="handleSearchAndFilter()"
+                            placeholder="Заалны нэр, дүүрэг хайх..."
+                            class="w-full pl-10 pr-9 py-3 rounded-2xl bg-[#1E293B] text-white placeholder-slate-400 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                        />
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Цэвэрлэх">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Scrollable Body -->
+                <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-3.5 bg-[#F8FAFC]">
+
+                    <!-- Horizontal Category Chips -->
+                    <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                        <button onclick="setCategory('all')" data-cat="all" class="cat-chip px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-[#059669] text-white shadow-xs">
+                            Бүгд
+                        </button>
+                        <button onclick="setCategory('favorites')" data-cat="favorites" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Дуртай (<span id="fav-chip-count">2</span>)
+                        </button>
+                        <button onclick="setCategory('Сагсан бөмбөг')" data-cat="Сагсан бөмбөг" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Сагсан бөмбөг
+                        </button>
+                        <button onclick="setCategory('Волейбол')" data-cat="Волейбол" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Волейбол
+                        </button>
+                        <button onclick="setCategory('Футзал')" data-cat="Футзал" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Футзал
+                        </button>
+                        <button onclick="setCategory('Теннис')" data-cat="Теннис" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Теннис
+                        </button>
+                        <button onclick="setCategory('Бадминтон')" data-cat="Бадминтон" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200/90 hover:border-emerald-400">
+                            Бадминтон
+                        </button>
+                    </div>
+
+                    <!-- Outlined Green Google Map Button -->
+                    <button onclick="switchMainTab('map')" class="w-full py-2.5 px-4 rounded-2xl bg-white border border-[#10B981] hover:bg-emerald-50/50 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-2xs">
+                        <span class="text-base leading-none">🗺️</span>
+                        <span class="text-[13px] font-bold text-[#059669]">Google Map дээрээс бүх заал хайх</span>
+                    </button>
+
+                    <!-- District Dropdown -->
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm pointer-events-none">📍</span>
+                        <select id="district-select" onchange="handleSearchAndFilter()" class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-800 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none cursor-pointer shadow-2xs">
+                            <option value="all">Бүх дүүрэг</option>
+                            <option value="БЗД">БЗД — Баянзүрх дүүрэг</option>
+                            <option value="СБД">СБД — Сүхбаатар дүүрэг</option>
+                            <option value="ХУД">ХУД — Хан-Уул дүүрэг</option>
+                            <option value="БГД">БГД — Баянгол дүүрэг</option>
+                            <option value="ЧД">ЧД — Чингэлтэй дүүрэг</option>
+                            <option value="СХД">СХД — Сонгинохайрхан дүүрэг</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    <!-- Secondary Filter & Sort Bar -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        <button id="only-available-btn" onclick="toggleOnlyAvailable()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-600 whitespace-nowrap transition-all flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Сул цагтай</span>
+                        </button>
+
+                        <select id="rating-filter-select" onchange="handleSearchAndFilter()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shrink-0">
+                            <option value="all">Бүх үнэлгээ ⭐</option>
+                            <option value="low">4.0-оос доош ⭐</option>
+                            <option value="4.0">4.0+ ⭐</option>
+                            <option value="4.5">4.5+ ⭐</option>
+                        </select>
+
+                        <select id="sort-select" onchange="handleSearchAndFilter()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shrink-0">
+                            <option value="default">Эрэмбэ: Бүгд</option>
+                            <option value="price-asc">Үнэ: Хямд → Үнэтэй</option>
+                            <option value="price-desc">Үнэ: Үнэтэй → Хямд</option>
+                            <option value="rating-desc">Үнэлгээ: Өндөр → Бага</option>
+                            <option value="rating-asc">Үнэлгээ: Бага → Өндөр</option>
+                        </select>
+                    </div>
+
+                    <!-- Section Header -->
+                    <div class="flex items-center justify-between pt-0.5">
+                        <h2 class="text-xs font-extrabold tracking-wider uppercase text-[#0E1726]">БОЛОМЖИТ СПОРТ ЗААЛУУД</h2>
+                        <span id="halls-count-text" class="text-xs font-bold text-[#059669]">15 заал</span>
+                    </div>
+
+                    <!-- Sports Hall Cards List -->
+                    <div id="halls-list" class="space-y-4"></div>
+
+                    <!-- Empty State -->
+                    <div id="empty-halls" class="hidden bg-white rounded-3xl p-8 text-center border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Тохирох заал олдсонгүй</h3>
+                        <p class="text-xs text-slate-500 mt-1">Хайлтын үг эсвэл шүүлтүүрээ өөрчилж үзнэ үү.</p>
+                        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#059669] text-white text-xs font-bold">
+                            Шүүлтүүр цэвэрлэх
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 2: MY BOOKINGS (МИНИЙ ЗАХИАЛГА) ==================== -->
+            <div id="view-bookings" class="hidden flex-1 flex flex-col overflow-hidden bg-[#F8FAFC]">
+                <header class="bg-[#0E1726] text-white px-5 pt-2 pb-5 rounded-b-[28px] shadow-md shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-lg font-extrabold">Миний захиалга</h1>
+                            <p class="text-xs text-slate-400 mt-0.5">QR тасалбар, цаг өөрчлөх & түүх</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold">
+                            +<span id="header-loyalty-pill">1,450</span> оноо
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 bg-[#1E293B] p-1 rounded-2xl mt-3.5">
+                        <button onclick="setBookingSubTab('active')" id="subtab-active" class="py-2 rounded-xl text-xs font-bold bg-[#059669] text-white transition-all">
+                            Идэвхтэй (<span id="active-bookings-count">1</span>)
+                        </button>
+                        <button onclick="setBookingSubTab('past')" id="subtab-past" class="py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                            Өнгөрсөн (<span id="past-bookings-count">2</span>)
+                        </button>
+                    </div>
+                </header>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-3.5">
+                    <div id="bookings-container" class="space-y-3.5"></div>
+
+                    <div id="empty-bookings" class="hidden bg-white rounded-3xl p-8 text-center border border-slate-200/80 mt-4">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-plus" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900">Энэ хэсэгт захиалга алга</h3>
+                        <p class="text-xs text-slate-500 mt-1">Нүүр хуудаснаас заалаа сонгон сул цаг захиалаарай.</p>
+                        <button onclick="switchMainTab('home')" class="mt-4 px-5 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-bold shadow-sm">
+                            Заал хайх
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 3: GOOGLE MAP VIEW ==================== -->
+            <div id="view-map" class="hidden flex-1 flex flex-col overflow-hidden relative bg-[#EEF2F3]">
+                <div class="bg-[#0E1726] text-white px-4 pt-2 pb-3 rounded-b-[22px] shadow-sm shrink-0 z-20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-base font-extrabold tracking-tight">Улаанбаатарын газрын зураг</h1>
+                            <p class="text-[11px] text-slate-400">Маркер эсвэл кластер дээр дарж заал харна уу</p>
+                        </div>
+                        <span id="map-count-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">
+                            15 заал
+                        </span>
+                    </div>
+
+                    <div id="map-district-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pt-0.5">
+                        <button onclick="setMapDistrict('all')" data-mdist="all" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-[#059669] text-white whitespace-nowrap transition-all">
+                            Бүгд
+                        </button>
+                        <button onclick="setMapDistrict('СБД')" data-mdist="СБД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            СБД
+                        </button>
+                        <button onclick="setMapDistrict('БЗД')" data-mdist="БЗД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            БЗД
+                        </button>
+                        <button onclick="setMapDistrict('ХУД')" data-mdist="ХУД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            ХУД
+                        </button>
+                        <button onclick="setMapDistrict('БГД')" data-mdist="БГД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            БГД
+                        </button>
+                        <button onclick="setMapDistrict('ЧД')" data-mdist="ЧД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            ЧД
+                        </button>
+                        <button onclick="setMapDistrict('СХД')" data-mdist="СХД" class="map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all">
+                            СХД
+                        </button>
+                    </div>
+                </div>
+
+                <!-- UB Map Canvas -->
+                <div class="relative flex-1 overflow-hidden select-none bg-[#EBF0F2]">
+                    <div id="map-zoom-stage" class="w-full h-full relative transition-transform duration-200 origin-center" style="transform: scale(1);">
+                        <svg class="w-full h-full" viewBox="0 0 400 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="560" fill="#EBF0F2"/>
+                            <path d="M-10 495 Q150 472 410 505 L410 560 L-10 560 Z" fill="#DDEBE1"/>
+                            <text x="200" y="524" text-anchor="middle" fill="#52796F" font-size="9.5" font-weight="800" letter-spacing="0.12em">БОГД УУЛ • ZAISAN</text>
+                            <path d="M-15 452 Q125 436 255 456 T415 446" stroke="#B7DDF2" stroke-width="13" stroke-linecap="round"/>
+                            <path d="M-15 452 Q125 436 255 456 T415 446" stroke="#CBE7F6" stroke-width="5" stroke-linecap="round"/>
+                            <rect x="245" y="346" width="118" height="58" rx="16" fill="#D5ECDD"/>
+                            <rect x="18" y="395" width="96" height="44" rx="12" fill="#D5ECDD"/>
+                            <line x1="0" y1="115" x2="400" y2="128" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <line x1="0" y1="278" x2="400" y2="270" stroke="#FFFFFF" stroke-width="4"/>
+                            <line x1="0" y1="352" x2="400" y2="344" stroke="#FFFFFF" stroke-width="4"/>
+                            <line x1="92" y1="20" x2="84" y2="455" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <line x1="252" y1="20" x2="258" y2="455" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <line x1="336" y1="20" x2="342" y2="445" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <line x1="0" y1="196" x2="400" y2="192" stroke="#FFFFFF" stroke-width="7.5"/>
+                            <line x1="0" y1="196" x2="400" y2="192" stroke="#FDE68A" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/>
+                            <line x1="176" y1="15" x2="172" y2="465" stroke="#FFFFFF" stroke-width="7"/>
+                            <line x1="40" y1="435" x2="225" y2="235" stroke="#FFFFFF" stroke-width="6"/>
+                            <line x1="174" y1="242" x2="395" y2="318" stroke="#FFFFFF" stroke-width="5.5"/>
+                            <text x="196" y="182" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="900" letter-spacing="0.02em">Улаанбаатар</text>
+                            <text x="58" y="88" fill="#64748B" font-size="8.5" font-weight="700">СХД • ТОЛГОЙТ</text>
+                            <text x="122" y="138" fill="#64748B" font-size="8.5" font-weight="700">ЧД • ТЭНГИС</text>
+                            <text x="218" y="135" fill="#64748B" font-size="8.5" font-weight="700">СБД • ТӨВ</text>
+                            <text x="315" y="142" fill="#64748B" font-size="8.5" font-weight="700">БЗД • 13-Р ХОР</text>
+                            <text x="52" y="238" fill="#64748B" font-size="8.5" font-weight="700">БГД • 10-Р ХОР</text>
+                            <text x="206" y="232" fill="#475569" font-size="8.5" font-weight="800">НАРНЫ ЗАМ</text>
+                            <text x="318" y="246" fill="#64748B" font-size="8.5" font-weight="700">БЗД • АМГАЛАН</text>
+                            <text x="72" y="388" fill="#475569" font-size="8.5" font-weight="800">ЯАРМАГ • ХҮННҮ</text>
+                            <text x="198" y="336" fill="#475569" font-size="8.5" font-weight="800">ХУД • ЗАЙСАН</text>
+                            <text x="14" y="546" fill="#475569" font-size="10" font-weight="900" opacity="0.7">Google</text>
+                        </svg>
+
+                        <div id="map-pins-layer" class="absolute inset-0"></div>
+                    </div>
+
+                    <div class="absolute top-2.5 right-2.5 z-20 flex flex-col gap-1.5">
+                        <button onclick="resetMapCamera()" title="Төвлөрүүлэх" class="w-8 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-700 shadow-md border border-slate-200/80 flex items-center justify-center transition-all">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div class="absolute bottom-44 right-2.5 z-20 flex flex-col bg-white/95 rounded-xl shadow-md border border-slate-200/80 overflow-hidden divide-y divide-slate-200/80">
+                        <button onclick="adjustMapZoom(0.2)" class="w-8 h-8 hover:bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center transition-colors" aria-label="Томруулах">+</button>
+                        <button onclick="adjustMapZoom(-0.2)" class="w-8 h-8 hover:bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center transition-colors" aria-label="Жижигрүүлэх">−</button>
+                    </div>
+
+                    <div id="map-preview-card" class="absolute bottom-20 left-3 right-3 bg-white/95 backdrop-blur-xs rounded-2xl p-3 shadow-lg border border-slate-200/90 animate-fade-in z-20"></div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 4: PROFILE (ПРОФАЙЛ) ==================== -->
+            <div id="view-profile" class="hidden flex-1 flex flex-col overflow-hidden bg-[#F8FAFC]">
+                <header class="bg-[#0E1726] text-white px-5 pt-3 pb-6 rounded-b-[30px] shadow-md shrink-0 relative">
+                    <button onclick="toggleEditProfileModal()" class="absolute right-5 top-3 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-300 flex items-center gap-1">
+                        <i data-lucide="edit-3" class="w-3 h-3"></i>
+                        <span>Засах</span>
+                    </button>
+                    <div class="text-center">
+                        <div id="profile-avatar" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-300 text-[#0E1726] font-black text-xl flex items-center justify-center mx-auto shadow-lg ring-4 ring-white/10">
+                            ХБ
+                        </div>
+                        <h1 id="profile-display-name" class="text-lg font-extrabold mt-2.5">Хосбаяр Батболд</h1>
+                        <p id="profile-display-sub" class="text-xs text-slate-400 mt-0.5">📱 9911-8844 • zaal.mn</p>
+                    </div>
+                </header>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-3.5">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/80 text-center">
+                            <span id="profile-booking-stat" class="text-lg font-extrabold text-[#0E1726] block">3</span>
+                            <span class="text-[11px] text-slate-500 font-medium">Захиалга</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/80 text-center">
+                            <span id="profile-fav-stat" class="text-lg font-extrabold text-[#059669] block">2</span>
+                            <span class="text-[11px] text-slate-500 font-medium">Дуртай заал</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/80 text-center">
+                            <span id="profile-points-stat" class="text-lg font-extrabold text-amber-500 block">1,450</span>
+                            <span class="text-[11px] text-slate-500 font-medium">Бонус оноо</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-[#083b2b] to-[#0E1726] text-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Урамшууллын кодууд</span>
+                            <p class="text-sm font-black tracking-wider mt-0.5 text-white">SPORT10 (10%) • UB20 (20%)</p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Захиалга хийхдээ кодоо ашиглан хямдруулаарай</p>
+                        </div>
+                        <button onclick="copyPromoCode('UB20')" class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 active:scale-95 transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>UB20</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+                        <button onclick="switchMainTab('home'); setCategory('favorites');" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-4 h-4 fill-rose-500"></i>
+                                </span>
+                                <span class="text-xs font-bold text-slate-800">Хадгалсан дуртай заалууд</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                        <button onclick="switchMainTab('bookings')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
+                                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                                </span>
+                                <span class="text-xs font-bold text-slate-800">Миний QR тасалбар & түүх</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                        <div class="px-4 py-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <span class="text-xs font-bold text-slate-800 block">Гишүүнчлэлийн түвшин</span>
+                                    <span class="text-[10px] text-slate-400">Алтан тоглогч • Захиалга бүрээс +150 оноо</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold">GOLD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BOTTOM 4-TAB NAVIGATION BAR ==================== -->
+            <nav class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-200/90 px-2 pt-2 pb-5 sm:pb-3 flex items-center justify-around z-30">
+                <button onclick="switchMainTab('home')" id="nav-home" class="flex flex-col items-center gap-1 px-3 py-1 text-[#059669] transition-colors">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-bold">Нүүр</span>
+                </button>
+
+                <button onclick="switchMainTab('bookings')" id="nav-bookings" class="relative flex flex-col items-center gap-1 px-3 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+                    <div class="relative">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        <span id="nav-booking-badge" class="w-4 h-4 rounded-full bg-orange-500 text-white text-[10px] font-extrabold flex items-center justify-center -top-1.5 -right-2 absolute">
+                            1
+                        </span>
+                    </div>
+                    <span class="text-[11px] font-medium">Миний захиалга</span>
+                </button>
+
+                <button onclick="switchMainTab('map')" id="nav-map" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+                    <i data-lucide="map" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-medium">Google Map</span>
+                </button>
+
+                <button onclick="switchMainTab('profile')" id="nav-profile" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-medium">Профайл</span>
+                </button>
+            </nav>
+
+            <!-- ==================== BOOKING & DETAILS BOTTOM-SHEET MODAL ==================== -->
+            <div id="booking-sheet-backdrop" class="hidden absolute inset-0 z-40 bg-slate-950/60 backdrop-blur-[2px] flex flex-col justify-end">
+                <div class="bg-white rounded-t-[32px] max-h-[92%] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+
+                    <div class="bg-gradient-to-br from-[#083b2b] via-[#0c3528] to-[#0E1726] text-white px-5 pt-3 pb-4 relative shrink-0">
+                        <div class="w-10 h-1 bg-white/25 rounded-full mx-auto mb-2.5"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span id="sheet-sport-pill" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">Сагсан бөмбөг</span>
+                                <span class="text-xs text-amber-400 font-bold flex items-center gap-1">
+                                    ★ <span id="sheet-rating">4.9</span>
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button id="sheet-fav-btn" onclick="toggleSheetFavorite()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Дуртай">
+                                    <i data-lucide="heart" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="closeBookingSheet()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Хаах">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3 id="sheet-hall-name" class="text-lg font-extrabold mt-1.5">Олимп Арена Спорт Заал</h3>
+                        <p id="sheet-hall-loc" class="text-xs text-emerald-300 mt-0.5 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>БЗД, 13-р хороолол</span>
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-1.5 bg-black/25 p-1 rounded-xl mt-3">
+                            <button onclick="setSheetTab('book')" id="sheet-tab-book" class="py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white transition-all">
+                                Цаг сонгох & Төлөх
+                            </button>
+                            <button onclick="setSheetTab('info')" id="sheet-tab-info" class="py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                Мэдээлэл & Сэтгэгдэл
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 overflow-y-auto no-scrollbar space-y-4 flex-1">
+                        <div id="sheet-panel-book" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wide mb-2">1. Өдөр сонгох</label>
+                                <div id="sheet-dates" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">2. Боломжит цагууд</label>
+                                    <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-500">
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Сул</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Дүүрсэн</span>
+                                    </div>
+                                </div>
+                                <div id="sheet-slots" class="grid grid-cols-2 gap-2"></div>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/80">
+                                <label class="block text-[11px] font-extrabold text-slate-700 mb-1.5">Хөнгөлөлтийн код (SPORT10 эсвэл UB20)</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="promo-code-input" placeholder="Кодоо оруулна уу..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button onclick="applyPromoCode()" class="px-3.5 py-2 rounded-xl bg-[#0E1726] text-white text-xs font-bold hover:bg-slate-800 transition-colors">
+                                        Идэвхжүүлэх
+                                    </button>
+                                </div>
+                                <p id="promo-feedback" class="hidden text-[11px] font-bold text-[#059669] mt-1.5"></p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wide mb-2">3. Төлбөрийн хэлбэр</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="selectPaymentMethod('QPay QR')" data-pay="QPay QR" class="pay-opt-btn p-2.5 rounded-2xl border-2 border-[#059669] bg-emerald-50/70 text-center transition-all">
+                                        <span class="text-base block">📱</span>
+                                        <span class="text-[11px] font-extrabold text-[#0E1726] block mt-0.5">QPay QR</span>
+                                    </button>
+                                    <button onclick="selectPaymentMethod('Банкны карт')" data-pay="Банкны карт" class="pay-opt-btn p-2.5 rounded-2xl border border-slate-200 bg-white text-center transition-all">
+                                        <span class="text-base block">💳</span>
+                                        <span class="text-[11px] font-bold text-slate-700 block mt-0.5">Банкны карт</span>
+                                    </button>
+                                    <button onclick="selectPaymentMethod('Заал дээр бэлнээр')" data-pay="Заал дээр бэлнээр" class="pay-opt-btn p-2.5 rounded-2xl border border-slate-200 bg-white text-center transition-all">
+                                        <span class="text-base block">💵</span>
+                                        <span class="text-[11px] font-bold text-slate-700 block mt-0.5">Бэлнээр</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sheet-panel-info" class="hidden space-y-4">
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-1.5">
+                                <span class="text-[11px] font-extrabold text-slate-500 uppercase">Талбайн үзүүлэлт & Нөхцөл</span>
+                                <p id="sheet-court-spec" class="text-xs font-bold text-slate-800"></p>
+                            </div>
+
+                            <div class="bg-emerald-50/60 rounded-2xl p-3.5 border border-emerald-200/80 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold text-[#059669] uppercase">Яаж, хаагуур орж очих заавар</span>
+                                    <button type="button" onclick="copyEntranceGuide()" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-[#059669] text-[10px] font-bold hover:bg-emerald-50 transition-colors">
+                                        Хуулах
+                                    </button>
+                                </div>
+                                <p id="sheet-entrance-guide" class="text-xs font-medium text-slate-700 leading-relaxed"></p>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-extrabold text-slate-800 uppercase block mb-2">Боломж ба үйлчилгээ</span>
+                                <div id="sheet-amenities" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-extrabold text-slate-800 uppercase">Сэтгэгдлүүд</span>
+                                    <span id="sheet-review-summary" class="text-xs font-bold text-amber-500">★ 4.9</span>
+                                </div>
+                                <div id="sheet-reviews-list" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-white border-t border-slate-200/80 flex items-center justify-between gap-3 shrink-0">
+                        <div>
+                            <span class="text-[11px] text-slate-500 block font-medium">
+                                Нийт (<span id="sheet-selected-hours">0</span> цаг) <span id="sheet-discount-tag" class="hidden text-[#059669] font-bold"></span>
+                            </span>
+                            <span id="sheet-total-price" class="text-lg font-black text-[#059669]">0₮</span>
+                        </div>
+                        <button id="confirm-booking-btn" onclick="submitBooking()" disabled class="px-5 py-3 rounded-2xl bg-[#0E1726] disabled:bg-slate-300 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md">
+                            <span id="confirm-btn-label">Захиалга баталгаажуулах</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== DIGITAL QR E-TICKET MODAL ==================== -->
+            <div id="ticket-modal" class="hidden absolute inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-5">
+                <div class="bg-white w-full rounded-[32px] overflow-hidden shadow-2xl animate-fade-in">
+                    <div class="bg-gradient-to-br from-[#059669] to-[#0E1726] text-white p-5 text-center relative">
+                        <button onclick="closeTicketModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-[10px] font-extrabold uppercase tracking-wider">zaal.mn Цахим Тасалбар</span>
+                        <h3 id="ticket-hall-name" class="text-base font-extrabold mt-2">Олимп Арена Спорт Заал</h3>
+                        <p id="ticket-location" class="text-xs text-emerald-200 mt-0.5">БЗД, 13-р хороолол</p>
+                    </div>
+
+                    <div class="p-5 text-center space-y-4">
+                        <div class="w-36 h-36 mx-auto p-3 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-slate-50 flex items-center justify-center">
+                            <svg class="w-full h-full text-[#0E1726]" viewBox="0 0 100 100" fill="currentColor">
+                                <rect x="8" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="15" y="15" width="12" height="12" rx="2"/>
+                                <rect x="66" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="73" y="15" width="12" height="12" rx="2"/>
+                                <rect x="8" y="66" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="15" y="73" width="12" height="12" rx="2"/>
+                                <rect x="42" y="10" width="8" height="8"/><rect x="52" y="18" width="8" height="8"/>
+                                <rect x="42" y="34" width="16" height="8"/><rect x="10" y="44" width="14" height="8"/>
+                                <rect x="32" y="48" width="10" height="14"/><rect x="50" y="46" width="12" height="12"/>
+                                <rect x="70" y="44" width="20" height="8"/><rect x="44" y="68" width="10" height="22"/>
+                                <rect x="62" y="64" width="14" height="10"/><rect x="80" y="74" width="12" height="18"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span id="ticket-code" class="text-xs font-black tracking-widest text-[#0E1726] bg-slate-100 px-3 py-1 rounded-full">#UB-9482</span>
+                            <p class="text-[11px] text-slate-500 mt-1.5">Заалны ресепшн дээр энэхүү QR кодыг уншуулна уу</p>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-3 text-left text-xs space-y-1.5 border border-slate-200/70">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Өдөр, цаг:</span>
+                                <span id="ticket-datetime" class="font-extrabold text-slate-900">Өнөөдөр, 18:00 - 20:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Төлбөр:</span>
+                                <span id="ticket-payment" class="font-bold text-[#059669]">170,000₮ • QPay QR</span>
+                            </div>
+                        </div>
+
+                        <button onclick="closeTicketModal()" class="w-full py-3 rounded-2xl bg-[#0E1726] text-white text-xs font-bold">
+                            Хаах
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== REVIEW MODAL ==================== -->
+            <div id="review-modal" class="hidden absolute inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-5">
+                <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-4 animate-fade-in">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-[#0E1726]">Заалны үнэлгээ өгөх</h3>
+                        <button onclick="closeReviewModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p id="review-modal-hall" class="text-xs font-bold text-[#059669]"></p>
+
+                    <div class="flex items-center justify-center gap-2 py-1" id="review-stars-row">
+                        <button onclick="setReviewStars(1)" class="star-btn text-2xl text-amber-400">★</button>
+                        <button onclick="setReviewStars(2)" class="star-btn text-2xl text-amber-400">★</button>
+                        <button onclick="setReviewStars(3)" class="star-btn text-2xl text-amber-400">★</button>
+                        <button onclick="setReviewStars(4)" class="star-btn text-2xl text-amber-400">★</button>
+                        <button onclick="setReviewStars(5)" class="star-btn text-2xl text-amber-400">★</button>
+                    </div>
+
+                    <textarea id="review-comment-input" rows="3" placeholder="Заалны нөхцөл, шал, үйлчилгээний талаар сэтгэгдлээ бичнэ үү..." class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+
+                    <button onclick="submitHallReview()" class="w-full py-3 rounded-2xl bg-[#059669] text-white text-xs font-bold shadow-sm">
+                        Үнэлгээ илгээх (+50 бонус оноо)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== EDIT PROFILE MODAL ==================== -->
+            <div id="edit-profile-modal" class="hidden absolute inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-5">
+                <div class="bg-white w-full rounded-3xl p-5 shadow-2xl space-y-3.5 animate-fade-in">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-[#0E1726]">Профайл мэдээлэл засах</h3>
+                        <button onclick="toggleEditProfileModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-600 block mb-1">Нэр</label>
+                        <input type="text" id="edit-name-input" value="Хосбаяр Батболд" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-600 block mb-1">Утасны дугаар</label>
+                        <input type="text" id="edit-phone-input" value="9911-8844" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                    </div>
+                    <button onclick="saveProfileChanges()" class="w-full py-3 rounded-2xl bg-[#059669] text-white text-xs font-bold">
+                        Хадгалах
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== NOTIFICATIONS POPUP MODAL ==================== -->
+            <div id="notif-modal" class="hidden absolute inset-0 z-40 bg-slate-950/60 backdrop-blur-[2px] flex items-start justify-center pt-16 px-4">
+                <div class="bg-white w-full rounded-3xl p-4 shadow-2xl border border-slate-200 animate-fade-in">
+                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                        <h3 class="text-sm font-extrabold text-[#0E1726]">zaal.mn Мэдэгдлүүд</h3>
+                        <button onclick="toggleNotificationsModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="notif-list" class="divide-y divide-slate-100 text-xs mt-1 max-h-64 overflow-y-auto no-scrollbar">
+                        <div class="py-3 flex items-start gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-orange-500 mt-1.5 shrink-0"></span>
+                            <div>
+                                <p class="font-bold text-slate-800">Захиалга баталгаажлаа</p>
+                                <p class="text-slate-500 mt-0.5">Олимп Арена Спорт Заал — Өнөөдөр 18:00-20:00 цаг.</p>
+                            </div>
+                        </div>
+                        <div class="py-3 flex items-start gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                            <div>
+                                <p class="font-bold text-slate-800">🎁 SPORT10 & UB20 хямдрал</p>
+                                <p class="text-slate-500 mt-0.5">Бүх заалны захиалгад 10%-20% хямдрал эдлээрэй.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const HALLS = [
+            {
+                id: 'olimp-arena',
+                name: 'Олимп Арена Спорт Заал',
+                sport: 'Сагсан бөмбөг',
+                district: 'БЗД',
+                location: 'БЗД, 13-р хороолол',
+                distanceKm: '2.1 км',
+                pricePerHour: 85000,
+                rating: 4.9,
+                reviews: 128,
+                courtSpec: 'FIBA стандартын агч модон шал • 28м х 15м • Электрон самбар',
+                entranceGuide: '13-р хорооллын урд замаас зүүн гар тийш эргэж спорт цогцолборын төв хаалгаар ороод 2-р давхарт гарна. Машины зогсоол баруун талд байрлана.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '44%', left: '72%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['14:00 - 16:00'],
+                    'Маргааш': ['18:00 - 20:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Тэмүүлэн Б.', rating: 5, text: 'Шал нь хальтирдаггүй, гэрэлтүүлэг маш гоё цэвэрхэн заал.' },
+                    { user: 'Анужин Д.', rating: 5, text: 'Хувцас солих өрөө, шүршүүр нь цэвэрхэн, зогсоол сайтай.' }
+                ]
+            },
+            {
+                id: 'temuulel-complex',
+                name: 'Тэмүүлэл Спорт Комплекс',
+                sport: 'Сагсан бөмбөг',
+                district: 'ХУД',
+                location: 'ХУД, 15-р хороо, Махатма Ганди',
+                distanceKm: '3.2 км',
+                pricePerHour: 95000,
+                rating: 4.9,
+                reviews: 164,
+                courtSpec: 'NBA загварын паркет шал • 300 хүний суудалтай • Агааржуулалт',
+                entranceGuide: 'Махатма Гандийн гудамжнаас төв хаалгаар нэвтэрч урд талын талбайгаар тойрон баруун жигүүрийн 1-р хаалгаар орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '57%', left: '52%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['16:00 - 18:00', '20:00 - 22:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': ['18:00 - 20:00'],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Мөнхжин С.', rating: 5, text: 'Тэмцээн зохион байгуулахад хамгийн тохиромжтой заал.' }
+                ]
+            },
+            {
+                id: 'khanuul-futsal',
+                name: 'Хан-Уул Футзал Арена',
+                sport: 'Футзал',
+                district: 'ХУД',
+                location: 'ХУД, 3-р хороо, Яармагийн гүүр',
+                distanceKm: '4.5 км',
+                pricePerHour: 105000,
+                rating: 4.8,
+                reviews: 112,
+                courtSpec: 'FIFA Quality Pro зүлэг • 40м х 20м • Хантааз, бөмбөг үнэгүй',
+                entranceGuide: 'Яармагийн гүүр даваад баруун эргэж Хүннүгийн зам дагуу 400м яваад футзал талбайн ногоон хаалгаар шууд орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа'],
+                mapPos: { top: '65%', left: '38%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['18:00 - 20:00'],
+                    'Маргааш': ['16:00 - 18:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Баттулга Э.', rating: 5, text: 'Зүлэг нь зөөлөн, өвдгөнд ачаалал өгдөггүй маш сайн талбай.' }
+                ]
+            },
+            {
+                id: 'altan-bumbug',
+                name: 'Алтан Бөмбөг Волейбол Төв',
+                sport: 'Волейбол',
+                district: 'СБД',
+                location: 'СБД, 8-р хороо, Багшийн дээд',
+                distanceKm: '0.9 км',
+                pricePerHour: 75000,
+                rating: 4.8,
+                reviews: 97,
+                courtSpec: 'Мэргэжлийн PVC зөөлөвчтэй шал • Өндөр тааз (11м)',
+                entranceGuide: 'Багшийн дээдийн уулзвараас хойш 150м явж оюутны хотхоны зүүн талын хаалгаар ороод 1-р давхарт байрлана.',
+                amenities: ['Шүршүүр', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '37%', left: '54%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['18:00 - 20:00'],
+                    'Маргааш': ['14:00 - 16:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Бат-Эрдэнэ Г.', rating: 5, text: 'Хотын төвд байрлал сайтай, тор болон бөмбөг нь чанартай.' }
+                ]
+            },
+            {
+                id: 'bayangol-ordon',
+                name: 'Баянгол Спорт Ордон',
+                sport: 'Сагсан бөмбөг',
+                district: 'БГД',
+                location: 'БГД, 4-р хороо, 10-р хороолол',
+                distanceKm: '3.8 км',
+                pricePerHour: 80000,
+                rating: 4.7,
+                reviews: 142,
+                courtSpec: 'Агч модон шал • 2 бүтэн талбай • Үзэгчдийн индэр',
+                entranceGuide: '10-р хорооллын төв замаас хойш эргэж спорт ордны арын хаалгаар орж, ресепшнийг өнгөрөөд зүүн гар талд орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа'],
+                mapPos: { top: '46%', left: '28%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['16:00 - 18:00', '18:00 - 20:00'],
+                    'Маргааш': ['20:00 - 22:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Дөлгөөн Э.', rating: 5, text: 'Том цэлгэр, багийн бэлтгэл хийхэд маш тохиромжтой.' }
+                ]
+            },
+            {
+                id: 'chingeltei-tennis',
+                name: 'Чингэлтэй Теннис Клуб',
+                sport: 'Теннис',
+                district: 'ЧД',
+                location: 'ЧД, 5-р хороо, Тэнгис кино театр',
+                distanceKm: '1.4 км',
+                pricePerHour: 65000,
+                rating: 4.8,
+                reviews: 78,
+                courtSpec: 'US Open Acrylic хатуу хучилттай 3 корт • Цохиур түрээс',
+                entranceGuide: 'Тэнгис кино театрын зүүн талын явган болон машины гарцаар орж дотоод хашааны 2-р байрны корт руу очно.',
+                amenities: ['Шүршүүр', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '31%', left: '42%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['12:00 - 14:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Номин-Эрдэнэ Т.', rating: 5, text: 'Багш нар нь найрсаг, корт нь цэвэрхэн.' }
+                ]
+            },
+            {
+                id: 'songino-hall',
+                name: 'Сонгино Спорт Заал',
+                sport: 'Волейбол',
+                district: 'СХД',
+                location: 'СХД, 18-р хороо, 1-р хороолол',
+                distanceKm: '6.2 км',
+                pricePerHour: 60000,
+                rating: 4.6,
+                reviews: 64,
+                courtSpec: 'Зөөлөвчтэй синтетик шал • Багийн болон чөлөөт тоглолт',
+                entranceGuide: '1-р хорооллын арын замаар ороод спорт заалын зүүн жигүүрийн хаалгаар нэвтэрч 1-р давхарт орно.',
+                amenities: ['Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа'],
+                mapPos: { top: '42%', left: '14%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['10:00 - 12:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Ганзориг Л.', rating: 5, text: 'Үнэ боломжийн, 1-р хороолол орчимдоо тохилог заал.' }
+                ]
+            },
+            {
+                id: 'zaisan-arena',
+                name: 'Зайсан Арена',
+                sport: 'Волейбол',
+                district: 'ХУД',
+                location: 'ХУД, 11-р хороо, Зайсан толгой',
+                distanceKm: '4.9 км',
+                pricePerHour: 90000,
+                rating: 4.9,
+                reviews: 89,
+                courtSpec: 'Олон улсын тэмцээний стандарт • Цэвэр агаартай',
+                entranceGuide: 'Зайсангийн төв замаар өгсөж зүүн гар талын цогцолборын хаалгаар ороод B1 давхраас шатаар өгсөж орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '73%', left: '49%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['14:00 - 16:00'],
+                    'Маргааш': ['18:00 - 20:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Энхтуяа М.', rating: 5, text: 'Агаар сайтай, тоглоход маш таатай орчинтой.' }
+                ]
+            },
+            {
+                id: 'sansar-badminton',
+                name: 'Сансар Бадминтон Төв',
+                sport: 'Бадминтон',
+                district: 'БЗД',
+                location: 'БЗД, 6-р хороо, Сансар',
+                distanceKm: '2.6 км',
+                pricePerHour: 55000,
+                rating: 4.7,
+                reviews: 83,
+                courtSpec: 'BWF стандартын 6 талбай • Салхигүй, LED гэрэлтүүлэг',
+                entranceGuide: 'Сансарын туннелийн зүүн талын зам дагуу явж бадминтоны төвийн урд хаалгаар ороод 2-р давхарт орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа'],
+                mapPos: { top: '34%', left: '66%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['12:00 - 14:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Солонго Б.', rating: 5, text: 'Салхигүй тул волан маш зөв чиглэлээр нисдэг.' }
+                ]
+            },
+            {
+                id: 'naadam-futsal',
+                name: 'Наадам Центр Футзал',
+                sport: 'Футзал',
+                district: 'СБД',
+                location: 'СБД, 1-р хороо, Наадам Центр',
+                distanceKm: '1.2 км',
+                pricePerHour: 110000,
+                rating: 4.8,
+                reviews: 105,
+                courtSpec: 'Дээд зэрэглэлийн хиймэл зүлэг • Дулаан зогсоол',
+                entranceGuide: 'Наадам центрийн дулаан зогсоолд машинаа байрлуулаад лифтээр 3-р давхарт гарч спорт хэсгийн хаалгаар орно.',
+                amenities: ['Шүршүүр', 'Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа', 'Wi-Fi'],
+                mapPos: { top: '53%', left: '46%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['16:00 - 18:00', '18:00 - 20:00', '20:00 - 22:00'],
+                    'Маргааш': ['18:00 - 20:00'],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Төгөлдөр Б.', rating: 5, text: 'Хотын төвд ойрхон, талбайн чанар сайн.' }
+                ]
+            },
+            {
+                id: 'kharkhorin-complex',
+                name: 'Хархорин Спорт Комплекс',
+                sport: 'Бадминтон',
+                district: 'СХД',
+                location: 'СХД, 29-р хороо, Хархорин',
+                distanceKm: '5.4 км',
+                pricePerHour: 50000,
+                rating: 4.2,
+                reviews: 71,
+                courtSpec: '4 бадминтоны талбай • Гэр бүл болон найз нөхөд',
+                entranceGuide: 'Хархорин захын урд замаас хойш эргэж спорт заалын төв хаалгаар ороод баруун жигүүрт орно.',
+                amenities: ['Зогсоол', 'Хувцас солих өрөө', 'Ус ундаа'],
+                mapPos: { top: '48%', left: '19%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['14:00 - 16:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Даваахүү О.', rating: 4, text: 'Найз нөхдөөрөө тоглоход зүгээр, үнэ нь боломжийн.' }
+                ]
+            },
+            {
+                id: 'school-24-hall',
+                name: '24-р Сургуулийн Спорт Заал',
+                sport: 'Сагсан бөмбөг',
+                district: 'БЗД',
+                location: 'БЗД, 2-р хороо, Дарь-Эх',
+                distanceKm: '3.9 км',
+                pricePerHour: 35000,
+                rating: 3.6,
+                reviews: 41,
+                courtSpec: 'Энгийн будагтай бетон/модон шал • Төсөвт хэмнэлттэй',
+                entranceGuide: 'Сургуулийн хашааны зүүн хаалгаар явган орж, сургуулийн өргөтгөлийн жижиг хаалгаар заал руу орно (пүүз заавал солино).',
+                amenities: ['Хувцас солих өрөө'],
+                mapPos: { top: '41%', left: '58%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['12:00 - 14:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Мөнхбаяр Д.', rating: 4, text: 'Хямд үнээр тоглоход болно, гэхдээ энгийн сургуулийн заал.' }
+                ]
+            },
+            {
+                id: 'amgalan-pitch',
+                name: 'Амгалан Талбай',
+                sport: 'Футзал',
+                district: 'БЗД',
+                location: 'БЗД, 10-р хороо, Амгалан',
+                distanceKm: '6.8 км',
+                pricePerHour: 40000,
+                rating: 3.4,
+                reviews: 29,
+                courtSpec: 'Энгийн хиймэл зүлэг • Хамгаалалтын тортой',
+                entranceGuide: 'Амгалангийн төв замаас салаалсан замаар орж талбайн урд хаалгаар очно.',
+                amenities: ['Зогсоол'],
+                mapPos: { top: '38%', left: '81%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['16:00 - 18:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Отгонбаяр С.', rating: 3, text: 'Энгийн гадаа/хагас битүү талбай, үнэ нь хямд.' }
+                ]
+            },
+            {
+                id: 'tolgoit-court',
+                name: 'Толгойт Заал',
+                sport: 'Волейбол',
+                district: 'СХД',
+                location: 'СХД, 8-р хороо, Толгойт',
+                distanceKm: '7.1 км',
+                pricePerHour: 32000,
+                rating: 3.2,
+                reviews: 22,
+                courtSpec: 'Жижиг хэмжээний дотор заал • Энгийн тоног төхөөрөмж',
+                entranceGuide: 'Толгойтын замаас зүүн тийш эргэж заалын урд хаалгаар ороод шууд талбай руу нэвтэрнэ.',
+                amenities: ['Хувцас солих өрөө'],
+                mapPos: { top: '33%', left: '10%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['10:00 - 12:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Цэцэгмаа Г.', rating: 3, text: 'Жижигхэн ч гэлээ ойрхон, хямдхан.' }
+                ]
+            },
+            {
+                id: 'bumbugur-court',
+                name: 'Бөмбөгөр Корт',
+                sport: 'Теннис',
+                district: 'ЧД',
+                location: 'ЧД, 3-р хороо, Бөмбөгөр орчим',
+                distanceKm: '2.3 км',
+                pricePerHour: 38000,
+                rating: 3.5,
+                reviews: 34,
+                courtSpec: 'Энгийн корт • Анхан шатныханд зориулсан',
+                entranceGuide: 'Бөмбөгөр худалдааны төвийн ард талын явган гарцаар орж кортийн хаалгаар очно.',
+                amenities: ['Ус ундаа'],
+                mapPos: { top: '36%', left: '36%' },
+                bookedByDate: {
+                    'Өнөөдөр': ['10:00 - 12:00'],
+                    'Маргааш': [],
+                    'Нөгөөдөр': [],
+                    '+2 өдөр': []
+                },
+                reviewList: [
+                    { user: 'Энхжин М.', rating: 3, text: 'Энгийн корт, үнэ нь хямд.' }
+                ]
+            }
+        ];
+
+        const TIME_SLOTS = [
+            '10:00 - 12:00',
+            '12:00 - 14:00',
+            '14:00 - 16:00',
+            '16:00 - 18:00',
+            '18:00 - 20:00',
+            '20:00 - 22:00'
+        ];
+
+        const DATES = ['Өнөөдөр', 'Маргааш', 'Нөгөөдөр', '+2 өдөр'];
+
+        const state = {
+            activeTab: 'home',
+            category: 'all',
+            district: 'all',
+            searchQuery: '',
+            onlyAvailable: false,
+            ratingFilter: 'all',
+            sortBy: 'default',
+            favorites: ['olimp-arena', 'altan-bumbug'],
+            loyaltyPoints: 1450,
+            userName: 'Хосбаяр Батболд',
+            userPhone: '9911-8844',
+            bookingSubTab: 'active',
+            mapDistrict: 'all',
+            mapZoom: 1,
+            selectedMapHallId: 'olimp-arena',
+            sheetHallId: null,
+            sheetTab: 'book',
+            selectedDate: 'Өнөөдөр',
+            selectedSlots: [],
+            promoCode: '',
+            discountRate: 0,
+            paymentMethod: 'QPay QR',
+            reviewTargetBookingId: null,
+            reviewStars: 5,
+            bookings: [
+                {
+                    id: 'UB-9482',
+                    hallId: 'olimp-arena',
+                    hallName: 'Олимп Арена Спорт Заал',
+                    location: 'БЗД, 13-р хороолол',
+                    date: 'Өнөөдөр',
+                    slots: ['18:00 - 20:00'],
+                    totalPrice: 170000,
+                    paymentMethod: 'QPay QR',
+                    status: 'active'
+                },
+                {
+                    id: 'UB-8710',
+                    hallId: 'altan-bumbug',
+                    hallName: 'Алтан Бөмбөг Волейбол Төв',
+                    location: 'СБД, 8-р хороо, Багшийн дээд',
+                    date: 'Өнгөрсөн 7 хоног',
+                    slots: ['18:00 - 20:00'],
+                    totalPrice: 150000,
+                    paymentMethod: 'Банкны карт',
+                    status: 'past',
+                    rated: false
+                },
+                {
+                    id: 'UB-8104',
+                    hallId: 'bayangol-ordon',
+                    hallName: 'Баянгол Спорт Ордон',
+                    location: 'БГД, 4-р хороо, 10-р хороолол',
+                    date: 'Өнгөрсөн сар',
+                    slots: ['16:00 - 18:00'],
+                    totalPrice: 160000,
+                    paymentMethod: 'QPay QR',
+                    status: 'past',
+                    rated: true
+                }
+            ]
+        };
+
+        let toastTimer = null;
+
+        function showToast(message) {
+            try {
+                const banner = document.getElementById('toast-banner');
+                const msgEl = document.getElementById('toast-message');
+                if (!banner || !msgEl) return;
+                msgEl.textContent = message;
+                banner.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    banner.classList.add('hidden');
+                }, 2600);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function formatMNT(amount) {
+            return Number(amount || 0).toLocaleString('mn-MN') + '₮';
+        }
+
+        function getBookedSlotsForHall(hallId, date) {
+            const hall = HALLS.find(h => h.id === hallId);
+            const baseBooked = (hall && hall.bookedByDate && hall.bookedByDate[date]) ? [...hall.bookedByDate[date]] : [];
+            state.bookings.forEach(b => {
+                if (b.hallId === hallId && b.date === date && b.status === 'active') {
+                    b.slots.forEach(slot => {
+                        if (!baseBooked.includes(slot)) baseBooked.push(slot);
+                    });
+                }
+            });
+            return baseBooked;
+        }
+
+        function getAvailableSlotsCount(hallId, date = 'Өнөөдөр') {
+            const booked = getBookedSlotsForHall(hallId, date);
+            return Math.max(0, TIME_SLOTS.length - booked.length);
+        }
+
+        function setCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-chip').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                if (isActive) {
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200/90');
+                    btn.classList.add('bg-[#059669]', 'text-white', 'shadow-xs');
+                } else {
+                    btn.classList.remove('bg-[#059669]', 'text-white', 'shadow-xs');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200/90');
+                }
+            });
+            renderHallsList();
+        }
+
+        function toggleOnlyAvailable() {
+            state.onlyAvailable = !state.onlyAvailable;
+            const btn = document.getElementById('only-available-btn');
+            if (btn) {
+                if (state.onlyAvailable) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    btn.classList.add('bg-emerald-50', 'text-[#059669]', 'border-emerald-500');
+                } else {
+                    btn.classList.remove('bg-emerald-50', 'text-[#059669]', 'border-emerald-500');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                }
+            }
+            renderHallsList();
+        }
+
+        function handleSearchAndFilter() {
+            const searchEl = document.getElementById('search-input');
+            const distEl = document.getElementById('district-select');
+            const ratingEl = document.getElementById('rating-filter-select');
+            const sortEl = document.getElementById('sort-select');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            state.searchQuery = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            state.district = distEl ? distEl.value : 'all';
+            state.ratingFilter = ratingEl ? ratingEl.value : 'all';
+            state.sortBy = sortEl ? sortEl.value : 'default';
+
+            if (clearBtn) {
+                if (state.searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+            renderHallsList();
+        }
+
+        function clearSearch() {
+            const searchEl = document.getElementById('search-input');
+            if (searchEl) searchEl.value = '';
+            handleSearchAndFilter();
+        }
+
+        function resetAllFilters() {
+            const searchEl = document.getElementById('search-input');
+            const distEl = document.getElementById('district-select');
+            const ratingEl = document.getElementById('rating-filter-select');
+            const sortEl = document.getElementById('sort-select');
+            if (searchEl) searchEl.value = '';
+            if (distEl) distEl.value = 'all';
+            if (ratingEl) ratingEl.value = 'all';
+            if (sortEl) sortEl.value = 'default';
+            state.onlyAvailable = false;
+            const availBtn = document.getElementById('only-available-btn');
+            if (availBtn) {
+                availBtn.classList.remove('bg-emerald-50', 'text-[#059669]', 'border-emerald-500');
+                availBtn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+            }
+            state.district = 'all';
+            state.searchQuery = '';
+            state.ratingFilter = 'all';
+            state.sortBy = 'default';
+            setCategory('all');
+        }
+
+        function getFilteredHalls() {
+            let list = HALLS.filter(hall => {
+                if (state.category === 'favorites') {
+                    if (!state.favorites.includes(hall.id)) return false;
+                } else if (state.category !== 'all') {
+                    if (hall.sport !== state.category) return false;
+                }
+
+                if (state.district !== 'all' && hall.district !== state.district) {
+                    return false;
+                }
+
+                if (state.onlyAvailable && getAvailableSlotsCount(hall.id, 'Өнөөдөр') === 0) {
+                    return false;
+                }
+
+                if (state.ratingFilter === 'low' && hall.rating >= 4.0) return false;
+                if (state.ratingFilter === '4.0' && hall.rating < 4.0) return false;
+                if (state.ratingFilter === '4.5' && hall.rating < 4.5) return false;
+
+                if (state.searchQuery) {
+                    const hay = `${hall.name} ${hall.district} ${hall.location} ${hall.sport}`.toLowerCase();
+                    if (!hay.includes(state.searchQuery)) return false;
+                }
+
+                return true;
+            });
+
+            if (state.sortBy === 'price-asc') {
+                list = [...list].sort((a, b) => a.pricePerHour - b.pricePerHour);
+            } else if (state.sortBy === 'price-desc') {
+                list = [...list].sort((a, b) => b.pricePerHour - a.pricePerHour);
+            } else if (state.sortBy === 'rating-desc') {
+                list = [...list].sort((a, b) => b.rating - a.rating);
+            } else if (state.sortBy === 'rating-asc') {
+                list = [...list].sort((a, b) => a.rating - b.rating);
+            }
+
+            return list;
+        }
+
+        function getSportEmoji(sport) {
+            const map = {
+                'Сагсан бөмбөг': '🏀',
+                'Волейбол': '🏐',
+                'Футзал': '⚽',
+                'Теннис': '🎾',
+                'Бадминтон': '🏸'
+            };
+            return map[sport] || '🏟️';
+        }
+
+        function toggleFavorite(hallId, event) {
+            if (event) event.stopPropagation();
+            const idx = state.favorites.indexOf(hallId);
+            if (idx >= 0) {
+                state.favorites.splice(idx, 1);
+                showToast('Дуртай заалнаас хаслаа');
+            } else {
+                state.favorites.push(hallId);
+                showToast('Дуртай зааланд хадгаллаа ❤️');
+            }
+            updateBadgesAndStats();
+            renderHallsList();
+            if (state.sheetHallId === hallId) {
+                syncSheetFavoriteButton();
+            }
+        }
+
+        function renderHallsList() {
+            const container = document.getElementById('halls-list');
+            const emptyState = document.getElementById('empty-halls');
+            const countText = document.getElementById('halls-count-text');
+            if (!container || !emptyState) return;
+
+            const filtered = getFilteredHalls();
+            if (countText) countText.textContent = `${filtered.length} заал`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(hall => {
+                const availCount = getAvailableSlotsCount(hall.id, 'Өнөөдөр');
+                const isFav = state.favorites.includes(hall.id);
+                const statusBadge = availCount > 0
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[11px] font-bold flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Өнөөдөр ${availCount} сул цаг
+                       </span>`
+                    : `<span class="px-2.5 py-1 rounded-full bg-slate-500/30 border border-white/15 text-slate-200 text-[11px] font-bold">
+                        Өнөөдөр цаг дүүрсэн
+                       </span>`;
+
+                return `
+                    <article onclick="openBookingSheet('${hall.id}', 'book')" class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md transition-all cursor-pointer">
+                        <div class="bg-gradient-to-br from-[#073728] via-[#0c392b] to-[#0E1726] text-white p-4 relative overflow-hidden">
+                            <div class="w-28 h-28 rounded-full border border-emerald-400/15 bg-emerald-400/5 absolute -right-5 -bottom-7 pointer-events-none flex items-center justify-center">
+                                <span class="text-3xl opacity-45">${getSportEmoji(hall.sport)}</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-black/35 text-white text-[11px] font-bold">
+                                    ${hall.sport}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    ${statusBadge}
+                                    <button onclick="toggleFavorite('${hall.id}', event)" class="w-7 h-7 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center transition-colors" aria-label="Дуртай">
+                                        <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'text-rose-400 fill-rose-400' : 'text-white/80'}"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-[17px] font-extrabold tracking-tight mt-3 relative z-10 pr-16">${hall.name}</h3>
+                            <p class="text-xs text-emerald-300/95 font-medium mt-1 flex items-center gap-1 relative z-10">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>${hall.location}</span>
+                            </p>
+                        </div>
+
+                        <div class="px-4 py-3.5 bg-white flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1 text-xs">
+                                    <span class="text-amber-400 font-black">★</span>
+                                    <span class="font-extrabold text-slate-900">${hall.rating.toFixed(1)}</span>
+                                    <span class="text-slate-400 font-medium">(${hall.reviews})</span>
+                                    <button onclick="event.stopPropagation(); openBookingSheet('${hall.id}', 'info');" class="ml-1 text-[11px] font-bold text-[#059669] hover:underline">
+                                        Орох заавар
+                                    </button>
+                                </div>
+                                <div class="mt-1 flex items-baseline gap-1">
+                                    <span class="text-[15px] font-black text-[#059669]">${formatMNT(hall.pricePerHour)}</span>
+                                    <span class="text-[11px] text-slate-400 font-semibold">/ цаг</span>
+                                </div>
+                            </div>
+
+                            <button onclick="event.stopPropagation(); openBookingSheet('${hall.id}', 'book');" class="px-4 py-2.5 rounded-2xl bg-[#0E1726] hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold flex items-center gap-1 transition-all shadow-xs shrink-0">
+                                <span>Цаг харах</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function syncSheetFavoriteButton() {
+            const btn = document.getElementById('sheet-fav-btn');
+            if (!btn || !state.sheetHallId) return;
+            const isFav = state.favorites.includes(state.sheetHallId);
+            btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isFav ? 'text-rose-400 fill-rose-400' : 'text-white'}"></i>`;
+            lucide.createIcons();
+        }
+
+        function toggleSheetFavorite() {
+            if (!state.sheetHallId) return;
+            toggleFavorite(state.sheetHallId, null);
+        }
+
+        function openBookingSheet(hallId, initialTab = 'book') {
+            const hall = HALLS.find(h => h.id === hallId);
+            if (!hall) return;
+
+            state.sheetHallId = hall.id;
+            state.selectedDate = 'Өнөөдөр';
+            state.selectedSlots = [];
+            state.promoCode = '';
+            state.discountRate = 0;
+            state.paymentMethod = 'QPay QR';
+
+            const promoInput = document.getElementById('promo-code-input');
+            const promoFeedback = document.getElementById('promo-feedback');
+            if (promoInput) promoInput.value = '';
+            if (promoFeedback) promoFeedback.classList.add('hidden');
+
+            document.getElementById('sheet-sport-pill').textContent = hall.sport;
+            document.getElementById('sheet-rating').textContent = hall.rating.toFixed(1);
+            document.getElementById('sheet-hall-name').textContent = hall.name;
+            document.getElementById('sheet-hall-loc').querySelector('span').textContent = `${hall.location} • ${hall.distanceKm}`;
+            document.getElementById('sheet-court-spec').textContent = hall.courtSpec;
+            const entranceEl = document.getElementById('sheet-entrance-guide');
+            if (entranceEl) {
+                entranceEl.textContent = hall.entranceGuide || `${hall.location} байрлах төв хаалгаар орно.`;
+            }
+            document.getElementById('sheet-review-summary').textContent = `★ ${hall.rating.toFixed(1)} (${hall.reviews})`;
+
+            document.getElementById('sheet-amenities').innerHTML = hall.amenities.map(item =>
+                `<span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-[#059669] text-[11px] font-bold border border-emerald-200/60">✓ ${item}</span>`
+            ).join('');
+
+            document.getElementById('sheet-reviews-list').innerHTML = hall.reviewList.map(r =>
+                `<div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-800">${r.user}</span>
+                        <span class="text-xs font-bold text-amber-500">${'★'.repeat(r.rating)}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1">${r.text}</p>
+                </div>`
+            ).join('');
+
+            syncSheetFavoriteButton();
+            selectPaymentMethod('QPay QR');
+            setSheetTab(initialTab);
+            renderSheetDates();
+            renderSheetSlots();
+            updateSheetPriceSummary();
+
+            document.getElementById('booking-sheet-backdrop').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBookingSheet() {
+            document.getElementById('booking-sheet-backdrop').classList.add('hidden');
+            state.sheetHallId = null;
+        }
+
+        function setSheetTab(tab) {
+            state.sheetTab = tab;
+            const bookTab = document.getElementById('sheet-tab-book');
+            const infoTab = document.getElementById('sheet-tab-info');
+            const bookPanel = document.getElementById('sheet-panel-book');
+            const infoPanel = document.getElementById('sheet-panel-info');
+
+            if (tab === 'book') {
+                bookTab.className = 'py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white transition-all';
+                infoTab.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+                bookPanel.classList.remove('hidden');
+                infoPanel.classList.add('hidden');
+            } else {
+                infoTab.className = 'py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white transition-all';
+                bookTab.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+                infoPanel.classList.remove('hidden');
+                bookPanel.classList.add('hidden');
+            }
+        }
+
+        function renderSheetDates() {
+            const container = document.getElementById('sheet-dates');
+            container.innerHTML = DATES.map(date => {
+                const isSelected = state.selectedDate === date;
+                return `
+                    <button onclick="selectSheetDate('${date}')" class="px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border ${
+                        isSelected
+                            ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400'
+                    }">
+                        ${date}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSheetDate(date) {
+            state.selectedDate = date;
+            state.selectedSlots = [];
+            renderSheetDates();
+            renderSheetSlots();
+            updateSheetPriceSummary();
+        }
+
+        function renderSheetSlots() {
+            const container = document.getElementById('sheet-slots');
+            if (!state.sheetHallId) return;
+            const bookedSlots = getBookedSlotsForHall(state.sheetHallId, state.selectedDate);
+
+            container.innerHTML = TIME_SLOTS.map(slot => {
+                const isBooked = bookedSlots.includes(slot);
+                const isSelected = state.selectedSlots.includes(slot);
+
+                if (isBooked) {
+                    return `
+                        <button disabled class="py-2.5 px-3 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 text-xs font-semibold cursor-not-allowed flex items-center justify-between">
+                            <span>${slot}</span>
+                            <span class="text-[10px] font-bold">Дүүрсэн</span>
+                        </button>
+                    `;
+                }
+
+                return `
+                    <button onclick="toggleTimeSlot('${slot}')" class="py-2.5 px-3 rounded-2xl text-xs font-bold transition-all border flex items-center justify-between ${
+                        isSelected
+                            ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
+                            : 'bg-white text-slate-800 border-slate-200 hover:border-emerald-500'
+                    }">
+                        <span>${slot}</span>
+                        <span class="text-[10px] ${isSelected ? 'text-emerald-100' : 'text-[#059669]'}">${isSelected ? '✓ Сонгосон' : 'Сул'}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleTimeSlot(slot) {
+            const idx = state.selectedSlots.indexOf(slot);
+            if (idx >= 0) {
+                state.selectedSlots.splice(idx, 1);
+            } else {
+                state.selectedSlots.push(slot);
+            }
+            renderSheetSlots();
+            updateSheetPriceSummary();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input');
+            const feedback = document.getElementById('promo-feedback');
+            if (!input || !feedback) return;
+
+            const code = input.value.trim().toUpperCase();
+            if (code === 'SPORT10') {
+                state.promoCode = 'SPORT10';
+                state.discountRate = 0.10;
+                feedback.textContent = '✓ SPORT10 код идэвхжлээ — 10% хямдрал тооцогдоно.';
+                feedback.classList.remove('hidden');
+                showToast('10% хөнгөлөлтийн код идэвхжлээ!');
+            } else if (code === 'UB20') {
+                state.promoCode = 'UB20';
+                state.discountRate = 0.20;
+                feedback.textContent = '✓ UB20 код идэвхжлээ — 20% хямдрал тооцогдоно.';
+                feedback.classList.remove('hidden');
+                showToast('20% хөнгөлөлтийн код идэвхжлээ!');
+            } else {
+                state.promoCode = '';
+                state.discountRate = 0;
+                feedback.textContent = 'Буруу код байна. SPORT10 эсвэл UB20 кодыг ашиглана уу.';
+                feedback.classList.remove('hidden');
+            }
+            updateSheetPriceSummary();
+        }
+
+        function selectPaymentMethod(method) {
+            state.paymentMethod = method;
+            document.querySelectorAll('.pay-opt-btn').forEach(btn => {
+                if (btn.dataset.pay === method) {
+                    btn.className = 'pay-opt-btn p-2.5 rounded-2xl border-2 border-[#059669] bg-emerald-50/70 text-center transition-all';
+                } else {
+                    btn.className = 'pay-opt-btn p-2.5 rounded-2xl border border-slate-200 bg-white text-center transition-all';
+                }
+            });
+        }
+
+        function calculateBookingTotal() {
+            const hall = HALLS.find(h => h.id === state.sheetHallId);
+            if (!hall) return { hours: 0, finalPrice: 0 };
+            const hours = state.selectedSlots.length * 2;
+            const rawTotal = state.selectedSlots.length * 2 * hall.pricePerHour;
+            const finalPrice = Math.round(rawTotal * (1 - state.discountRate));
+            return { hours, finalPrice };
+        }
+
+        function updateSheetPriceSummary() {
+            const { hours, finalPrice } = calculateBookingTotal();
+            document.getElementById('sheet-selected-hours').textContent = hours;
+            document.getElementById('sheet-total-price').textContent = formatMNT(finalPrice);
+
+            const discountTag = document.getElementById('sheet-discount-tag');
+            if (state.discountRate > 0 && state.selectedSlots.length > 0) {
+                discountTag.textContent = `(-${Math.round(state.discountRate * 100)}%)`;
+                discountTag.classList.remove('hidden');
+            } else {
+                discountTag.classList.add('hidden');
+            }
+
+            const confirmBtn = document.getElementById('confirm-booking-btn');
+            confirmBtn.disabled = state.selectedSlots.length === 0;
+        }
+
+        function submitBooking() {
+            const hall = HALLS.find(h => h.id === state.sheetHallId);
+            if (!hall || state.selectedSlots.length === 0) return;
+
+            const { finalPrice } = calculateBookingTotal();
+            const newId = 'UB-' + Math.floor(1000 + Math.random() * 9000);
+            const orderedSlots = [...state.selectedSlots].sort();
+
+            const newBooking = {
+                id: newId,
+                hallId: hall.id,
+                hallName: hall.name,
+                location: hall.location,
+                date: state.selectedDate,
+                slots: orderedSlots,
+                totalPrice: finalPrice,
+                paymentMethod: state.paymentMethod,
+                status: 'active'
+            };
+
+            state.bookings.unshift(newBooking);
+            state.loyaltyPoints += 150;
+
+            const notifList = document.getElementById('notif-list');
+            if (notifList) {
+                notifList.insertAdjacentHTML('afterbegin', `
+                    <div class="py-3 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                        <div>
+                            <p class="font-bold text-slate-800">Шинэ захиалга #${newId}</p>
+                            <p class="text-slate-500 mt-0.5">${hall.name} — ${state.selectedDate} (${orderedSlots.join(', ')})</p>
+                        </div>
+                    </div>
+                `);
+            }
+            document.getElementById('notif-dot').classList.remove('hidden');
+
+            closeBookingSheet();
+            updateBadgesAndStats();
+            renderHallsList();
+            if (state.activeTab === 'bookings') renderBookingsView();
+            if (state.activeTab === 'map') renderMapView();
+            openTicketModal(newBooking.id);
+            showToast(`Захиалга #${newId} баталгаажлаа (+150 оноо) 🎉`);
+        }
+
+        function openTicketModal(bookingId) {
+            const booking = state.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            document.getElementById('ticket-hall-name').textContent = booking.hallName;
+            document.getElementById('ticket-location').textContent = booking.location;
+            document.getElementById('ticket-code').textContent = `#${booking.id}`;
+            document.getElementById('ticket-datetime').textContent = `${booking.date}, ${booking.slots.join(' / ')}`;
+            document.getElementById('ticket-payment').textContent = `${formatMNT(booking.totalPrice)} • ${booking.paymentMethod}`;
+
+            document.getElementById('ticket-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        }
+
+        function setBookingSubTab(sub) {
+            state.bookingSubTab = sub;
+            const activeBtn = document.getElementById('subtab-active');
+            const pastBtn = document.getElementById('subtab-past');
+
+            if (sub === 'active') {
+                activeBtn.className = 'py-2 rounded-xl text-xs font-bold bg-[#059669] text-white transition-all';
+                pastBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all';
+            } else {
+                pastBtn.className = 'py-2 rounded-xl text-xs font-bold bg-[#059669] text-white transition-all';
+                activeBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all';
+            }
+            renderBookingsView();
+        }
+
+        function renderBookingsView() {
+            const container = document.getElementById('bookings-container');
+            const emptyEl = document.getElementById('empty-bookings');
+            if (!container || !emptyEl) return;
+
+            const list = state.bookings.filter(b => b.status === state.bookingSubTab);
+            if (list.length === 0) {
+                container.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            container.innerHTML = list.map(b => {
+                const isActive = b.status === 'active';
+                return `
+                    <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-black text-slate-400">#${b.id} • ${b.date}</span>
+                                <h3 class="text-sm font-extrabold text-[#0E1726] mt-0.5">${b.hallName}</h3>
+                                <p class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-[#059669]"></i>
+                                    <span>${b.location}</span>
+                                </p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${
+                                isActive ? 'bg-emerald-50 text-[#059669]' : 'bg-slate-100 text-slate-600'
+                            }">
+                                ${isActive ? 'Баталгаажсан' : 'Дууссан'}
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl px-3 py-2 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-700">🕒 ${b.slots.join(', ')}</span>
+                            <span class="font-black text-[#059669]">${formatMNT(b.totalPrice)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-0.5">
+                            ${isActive ? `
+                                <button onclick="openTicketModal('${b.id}')" class="flex-1 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                    <span>QR Тасалбар</span>
+                                </button>
+                                <button onclick="rescheduleBooking('${b.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                    Цаг солих
+                                </button>
+                                <button onclick="cancelBooking('${b.id}')" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-colors">
+                                    Цуцлах
+                                </button>
+                            ` : `
+                                <button onclick="openBookingSheet('${b.hallId}', 'book')" class="flex-1 py-2.5 rounded-xl bg-[#0E1726] text-white text-xs font-bold">
+                                    Дахин захиалах
+                                </button>
+                                ${!b.rated ? `
+                                    <button onclick="openReviewModal('${b.id}')" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold">
+                                        ★ Үнэлгээ өгөх
+                                    </button>
+                                ` : `
+                                    <span class="px-3 py-2.5 rounded-xl bg-emerald-50 text-[#059669] text-xs font-bold">✓ Үнэлсэн</span>
+                                `}
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function rescheduleBooking(bookingId) {
+            const booking = state.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            const currentSlot = booking.slots[0];
+            const idx = TIME_SLOTS.indexOf(currentSlot);
+            const booked = getBookedSlotsForHall(booking.hallId, booking.date);
+            const nextSlot = TIME_SLOTS.find((s, i) => i !== idx && !booked.includes(s));
+
+            if (!nextSlot) {
+                showToast('Солих өөр сул цаг олдсонгүй');
+                return;
+            }
+            booking.slots = [nextSlot];
+            showToast(`#${booking.id} захиалгын цаг ${nextSlot} болж солигдлоо`);
+            renderBookingsView();
+        }
+
+        function cancelBooking(bookingId) {
+            const idx = state.bookings.findIndex(b => b.id === bookingId);
+            if (idx < 0) return;
+            const removed = state.bookings[idx];
+            state.bookings.splice(idx, 1);
+            updateBadgesAndStats();
+            renderHallsList();
+            renderBookingsView();
+            showToast(`#${removed.id} захиалга цуцлагдлаа`);
+        }
+
+        function openReviewModal(bookingId) {
+            const booking = state.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            state.reviewTargetBookingId = bookingId;
+            state.reviewStars = 5;
+            document.getElementById('review-modal-hall').textContent = booking.hallName;
+            document.getElementById('review-comment-input').value = '';
+            setReviewStars(5);
+            document.getElementById('review-modal').classList.remove('hidden');
+        }
+
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.add('hidden');
+            state.reviewTargetBookingId = null;
+        }
+
+        function setReviewStars(count) {
+            state.reviewStars = count;
+            const buttons = document.querySelectorAll('#review-stars-row .star-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx < count) {
+                    btn.classList.remove('text-slate-300');
+                    btn.classList.add('text-amber-400');
+                } else {
+                    btn.classList.remove('text-amber-400');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        function submitHallReview() {
+            const booking = state.bookings.find(b => b.id === state.reviewTargetBookingId);
+            if (!booking) return;
+
+            const comment = document.getElementById('review-comment-input').value.trim() || 'Сайхан заал байлаа, баярлалаа!';
+            const hall = HALLS.find(h => h.id === booking.hallId);
+            if (hall) {
+                hall.reviewList.unshift({
+                    user: state.userName,
+                    rating: state.reviewStars,
+                    text: comment
+                });
+                hall.reviews += 1;
+            }
+
+            booking.rated = true;
+            state.loyaltyPoints += 50;
+            closeReviewModal();
+            updateBadgesAndStats();
+            renderBookingsView();
+            renderHallsList();
+            showToast('Үнэлгээ хадгалагдлаа (+50 бонус оноо) ⭐');
+        }
+
+        function setMapDistrict(dist) {
+            state.mapDistrict = dist;
+            document.querySelectorAll('.map-dist-btn').forEach(btn => {
+                if (btn.dataset.mdist === dist) {
+                    btn.className = 'map-dist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-[#059669] text-white whitespace-nowrap transition-all';
+                } else {
+                    btn.className = 'map-dist-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1E293B] text-slate-300 hover:text-white whitespace-nowrap transition-all';
+                }
+            });
+            renderMapView();
+        }
+
+        function adjustMapZoom(delta) {
+            state.mapZoom = Math.min(1.6, Math.max(0.85, Number((state.mapZoom + delta).toFixed(2))));
+            const stage = document.getElementById('map-zoom-stage');
+            if (stage) stage.style.transform = `scale(${state.mapZoom})`;
+            renderMapView();
+        }
+
+        function resetMapCamera() {
+            state.mapZoom = 1;
+            const stage = document.getElementById('map-zoom-stage');
+            if (stage) stage.style.transform = 'scale(1)';
+            renderMapView();
+        }
+
+        function renderMapView() {
+            const pinsLayer = document.getElementById('map-pins-layer');
+            const badgeEl = document.getElementById('map-count-badge');
+            if (!pinsLayer) return;
+
+            const halls = state.mapDistrict === 'all'
+                ? HALLS
+                : HALLS.filter(h => h.district === state.mapDistrict);
+
+            if (badgeEl) badgeEl.textContent = `${halls.length} заал`;
+
+            const clusterThreshold = state.mapZoom >= 1.25 ? 4 : 9;
+            const groups = [];
+            const visited = new Set();
+
+            halls.forEach((h, idx) => {
+                if (visited.has(h.id)) return;
+                const t1 = parseFloat(h.mapPos.top);
+                const l1 = parseFloat(h.mapPos.left);
+                const members = [h];
+                visited.add(h.id);
+
+                halls.forEach((other, oIdx) => {
+                    if (oIdx <= idx || visited.has(other.id)) return;
+                    const t2 = parseFloat(other.mapPos.top);
+                    const l2 = parseFloat(other.mapPos.left);
+                    const dist = Math.hypot(t1 - t2, l1 - l2);
+                    if (dist < clusterThreshold) {
+                        members.push(other);
+                        visited.add(other.id);
+                    }
+                });
+
+                const avgTop = members.reduce((acc, m) => acc + parseFloat(m.mapPos.top), 0) / members.length;
+                const avgLeft = members.reduce((acc, m) => acc + parseFloat(m.mapPos.left), 0) / members.length;
+                groups.push({ members, top: avgTop, left: avgLeft });
+            });
+
+            pinsLayer.innerHTML = groups.map(group => {
+                if (group.members.length > 1) {
+                    const firstId = group.members[0].id;
+                    return `
+                        <button onclick="selectMapHall('${firstId}')" style="top: ${group.top}%; left: ${group.left}%;" class="-translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full bg-[#0E1726] hover:bg-emerald-700 text-white text-xs font-black shadow-lg ring-2 ring-white flex items-center justify-center transition-transform active:scale-95 z-10" title="${group.members.length} заал">
+                            ${group.members.length}
+                        </button>
+                    `;
+                }
+
+                const h = group.members[0];
+                const isSelected = state.selectedMapHallId === h.id;
+                return `
+                    <button onclick="selectMapHall('${h.id}')" style="top: ${h.mapPos.top}; left: ${h.mapPos.left};" class="-translate-x-1/2 -translate-y-1/2 absolute group transition-transform ${isSelected ? 'scale-115 z-20' : 'hover:scale-110 z-10'}" title="${h.name}">
+                        <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#073728] to-[#0E1726] text-white flex items-center justify-center shadow-md ring-2 ${isSelected ? 'ring-[#059669]' : 'ring-white'}">
+                            <span class="text-sm">${getSportEmoji(h.sport)}</span>
+                            <span class="w-4 h-4 rounded-full bg-amber-400 text-[#0E1726] text-[9px] font-black flex items-center justify-center -top-1 -right-1 absolute shadow-xs">★</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const activeHall = halls.find(h => h.id === state.selectedMapHallId) || halls[0];
+            if (activeHall) {
+                state.selectedMapHallId = activeHall.id;
+                renderMapPreviewCard(activeHall);
+            } else {
+                document.getElementById('map-preview-card').innerHTML = '<p class="text-xs text-slate-500 text-center">Энэ дүүрэгт заал олдсонгүй.</p>';
+            }
+        }
+
+        function selectMapHall(hallId) {
+            state.selectedMapHallId = hallId;
+            renderMapView();
+        }
+
+        function renderMapPreviewCard(hall) {
+            const card = document.getElementById('map-preview-card');
+            if (!card || !hall) return;
+            const avail = getAvailableSlotsCount(hall.id, 'Өнөөдөр');
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm">${getSportEmoji(hall.sport)}</span>
+                            <h4 class="text-xs font-extrabold text-[#0E1726] truncate">${hall.name}</h4>
+                            <span class="text-[11px] font-bold text-amber-500 shrink-0">★ ${hall.rating.toFixed(1)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 truncate mt-0.5">${hall.location} • <span class="text-[#059669] font-bold">${formatMNT(hall.pricePerHour)}/ц</span> • ${avail} сул цаг</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openBookingSheet('${hall.id}', 'info')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">
+                            Орох заавар
+                        </button>
+                        <button onclick="openBookingSheet('${hall.id}', 'book')" class="px-3 py-2 rounded-xl bg-[#059669] hover:bg-emerald-600 text-white text-[11px] font-bold">
+                            Цаг харах >
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateBadgesAndStats() {
+            const activeCount = state.bookings.filter(b => b.status === 'active').length;
+            const pastCount = state.bookings.filter(b => b.status === 'past').length;
+
+            const navBadge = document.getElementById('nav-booking-badge');
+            if (navBadge) {
+                navBadge.textContent = activeCount;
+                if (activeCount > 0) navBadge.classList.remove('hidden');
+                else navBadge.classList.add('hidden');
+            }
+
+            const activeEl = document.getElementById('active-bookings-count');
+            const pastEl = document.getElementById('past-bookings-count');
+            if (activeEl) activeEl.textContent = activeCount;
+            if (pastEl) pastEl.textContent = pastCount;
+
+            const favCountEl = document.getElementById('fav-chip-count');
+            if (favCountEl) favCountEl.textContent = state.favorites.length;
+
+            const formattedPts = state.loyaltyPoints.toLocaleString('mn-MN');
+            const headerPts = document.getElementById('header-loyalty-pill');
+            if (headerPts) headerPts.textContent = formattedPts;
+
+            const pBookings = document.getElementById('profile-booking-stat');
+            const pFavs = document.getElementById('profile-fav-stat');
+            const pPts = document.getElementById('profile-points-stat');
+            if (pBookings) pBookings.textContent = state.bookings.length;
+            if (pFavs) pFavs.textContent = state.favorites.length;
+            if (pPts) pPts.textContent = formattedPts;
+        }
+
+        function copyEntranceGuide() {
+            const text = document.getElementById('sheet-entrance-guide')?.textContent?.trim();
+            if (!text) return;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Орох заавар хуулагдлаа! 🚪');
+        }
+
+        function copyPromoCode(code) {
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`"${code}" код хуулагдлаа! 📋`);
+        }
+
+        function toggleEditProfileModal() {
+            document.getElementById('edit-profile-modal').classList.toggle('hidden');
+        }
+
+        function saveProfileChanges() {
+            const newName = document.getElementById('edit-name-input').value.trim();
+            const newPhone = document.getElementById('edit-phone-input').value.trim();
+            if (newName) {
+                state.userName = newName;
+                document.getElementById('profile-display-name').textContent = newName;
+                const firstName = newName.split(' ')[0];
+                document.getElementById('greeting-title').innerHTML = `Сайн уу, ${firstName} <span class="inline-block">👋</span>`;
+            }
+            if (newPhone) {
+                state.userPhone = newPhone;
+                document.getElementById('profile-display-sub').textContent = `📱 ${newPhone} • zaal.mn`;
+            }
+            toggleEditProfileModal();
+            showToast('Профайл амжилттай шинэчлэгдлээ');
+        }
+
+        function switchMainTab(tabName) {
+            state.activeTab = tabName;
+
+            const views = {
+                home: document.getElementById('view-home'),
+                bookings: document.getElementById('view-bookings'),
+                map: document.getElementById('view-map'),
+                profile: document.getElementById('view-profile')
+            };
+
+            Object.keys(views).forEach(key => {
+                if (key === tabName) {
+                    views[key].classList.remove('hidden');
+                } else {
+                    views[key].classList.add('hidden');
+                }
+            });
+
+            ['home', 'bookings', 'map', 'profile'].forEach(key => {
+                const btn = document.getElementById(`nav-${key}`);
+                if (key === tabName) {
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-[#059669]');
+                    btn.querySelector('span:last-child').classList.add('font-bold');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    btn.classList.remove('text-[#059669]');
+                    btn.querySelector('span:last-child').classList.remove('font-bold');
+                }
+            });
+
+            if (tabName === 'bookings') renderBookingsView();
+            if (tabName === 'map') renderMapView();
+            if (tabName === 'profile') updateBadgesAndStats();
+        }
+
+        function toggleNotificationsModal() {
+            const modal = document.getElementById('notif-modal');
+            modal.classList.toggle('hidden');
+            document.getElementById('notif-dot').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateBadgesAndStats();
+            renderHallsList();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
         badge.classList.remove('hidden');
         badge.textContent = state.bookings.length;
       } else {
