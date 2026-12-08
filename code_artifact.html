@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Спорт Заал Захиалга — Интерактив Прототайп</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #e2e8f0, #cbd5e1);
+      min-height: 100vh;
+    }
+    /* Custom scrollbar inside phone screen */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth screen transition */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-screen {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between py-4 px-3 sm:py-6 text-slate-900 select-none">
+
+  <!-- Top Assignment Helper Bar (Outside Phone Frame) -->
+  <header class="w-full max-w-4xl bg-white/85 backdrop-blur-md border border-white/60 shadow-sm rounded-2xl px-4 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-sm">
+        <i data-lucide="dribbble" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <h1 class="text-xs sm:text-sm font-bold text-slate-800">Бие даалт №2: Спорт Заал Захиалга (Mobile Prototype)</h1>
+        <p class="text-[11px] text-slate-500">Бүх товчлуур, цаг сонголт болон захиалгын урсгал бодитоор ажиллана</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="toggleFlowModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
+        <i data-lucide="git-branch" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span>Дэлгэцийн бүтэц (Flow)</span>
+      </button>
+      <button onclick="resetPrototype()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5" title="Анхны төлөвт оруулах">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Шинэчлэх</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Realistic Mobile Phone Frame -->
+  <main class="relative w-full max-w-[392px] h-[790px] max-h-[84vh] bg-slate-950 rounded-[48px] p-[11px] shadow-[0_25px_70px_-15px_rgba(15,23,42,0.55)] border-[3px] border-slate-800 flex flex-col">
+    
+    <!-- Side Hardware Buttons (Decorative) -->
+    <div class="hidden sm:block absolute -left-[6px] top-28 w-[3px] h-10 bg-slate-700 rounded-l"></div>
+    <div class="hidden sm:block absolute -left-[6px] top-44 w-[3px] h-14 bg-slate-700 rounded-l"></div>
+    <div class="hidden sm:block absolute -right-[6px] top-36 w-[3px] h-16 bg-slate-700 rounded-r"></div>
+
+    <!-- Inner Screen Container -->
+    <div class="relative w-full h-full bg-slate-50 rounded-[38px] overflow-hidden flex flex-col">
+
+      <!-- Dynamic Island / Status Bar -->
+      <div class="bg-slate-900 text-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold shrink-0 z-20">
+        <span>09:41</span>
+        <div class="w-24 h-5 bg-black rounded-full flex items-center justify-end px-2">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <i data-lucide="battery-full" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+      </div>
+
+      <!-- Wireframe Badge Overlay (Toggled from Profile or Top Bar) -->
+      <div id="wireframe-banner" class="hidden bg-amber-500 text-slate-950 text-[11px] font-bold px-4 py-1 text-center tracking-wide z-20">
+        SCREEN ID: <span id="current-screen-label">01_HOME_DISCOVERY</span>
+      </div>
+
+      <!-- Toast Notification Inside Phone -->
+      <div id="phone-toast" class="pointer-events-none absolute top-14 left-4 right-4 z-50 transition-all duration-300 opacity-0 -translate-y-3">
+        <div class="bg-slate-900/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-slate-700/80 flex items-center gap-2.5 text-xs font-medium">
+          <span id="toast-icon" class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+          </span>
+          <span id="toast-text">Амжилттай!</span>
+        </div>
+      </div>
+
+      <!-- Dynamic App Content Viewport -->
+      <div id="app-viewport" class="flex-1 overflow-y-auto phone-scroll relative bg-slate-50">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- Bottom Tab Navigation (Shown on Main Tabs) -->
+      <nav id="bottom-nav" class="bg-white border-t border-slate-200/80 px-4 py-2 pb-4 flex items-center justify-around shrink-0 z-20">
+        <button onclick="navigateTo('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-emerald-600 transition">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Нүүр</span>
+        </button>
+        <button onclick="navigateTo('bookings')" data-tab="bookings" class="nav-btn relative flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="calendar-check" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Миний захиалга</span>
+          <span id="booking-badge" class="hidden absolute top-0.5 right-3 w-4 h-4 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">1</span>
+        </button>
+        <button onclick="navigateTo('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Профайл</span>
+        </button>
+      </nav>
+
+      <!-- Home Indicator Bar -->
+      <div class="bg-white pb-1.5 flex justify-center shrink-0" id="home-indicator-bg">
+        <div class="w-28 h-1 bg-slate-300 rounded-full"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Screen Flow & Assignment Architecture Modal -->
+  <div id="flow-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </span>
+          <h2 class="text-base font-bold text-slate-900">Прототайпын Дэлгэцийн Урсгал (User Flow)</h2>
+        </div>
+        <button onclick="toggleFlowModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-3 text-xs text-slate-600">
+        <p class="text-slate-500">Бие даалт №2-ын тайланд ашиглах систем хоорондын шилжилтийн бүтэц:</p>
+        
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900 text-white font-bold text-[10px]">01</span>
+            <div>
+              <p class="font-bold text-slate-800">Нүүр дэлгэц (Discovery & Filter)</p>
+              <p class="mt-0.5">Спортын төрлөөр шүүх (Сагсан бөмбөг, Волейбол, Футзал, Теннис), нэр/байршлаар хайх, заалны үнэлгээ ба цагийн үнэ харах.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">02</span>
+            <div>
+              <p class="font-bold text-slate-800">Заалны дэлгэрэнгүй & Цаг сонголт (Booking)</p>
+              <p class="mt-0.5">Өдөр сонгох, сул болон захиалагдсан цагуудыг ялгаж харах, олон цаг зэрэг сонгоход нийт дүн автоматаар бодогдох.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white font-bold text-[10px]">03</span>
+            <div>
+              <p class="font-bold text-slate-800">Төлбөр ба Баталгаажуулалт (Checkout & QR)</p>
+              <p class="mt-0.5">QPay, Toki, SocialPay, Картаар төлбөр баталгаажуулж, захиалгын QR код үүсгэх.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-bold text-[10px]">04</span>
+            <div>
+              <p class="font-bold text-slate-800">Миний захиалга & Профайл (Management)</p>
+              <p class="mt-0.5">Идэвхтэй захиалгуудыг хянах, цуцлах (цуцалсан цаг буцаад сул болно) болон хэрэглэгчийн статистик.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="toggleFlowModal()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+          Ойлголоо, туршиж үзье
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. INITIAL MOCK DATA & STATE MANAGEMENT
+    // ==========================================
+    const initialHalls = [
+      {
+        id: 'hall-1',
+        name: 'Олимп Арена Спорт Заал',
+        sport: 'Сагсан бөмбөг',
+        district: 'БЗД, 13-р хороолол',
+        rating: 4.9,
+        reviews: 128,
+        pricePerHour: 85000,
+        badge: 'Эрэлттэй',
+        gradient: 'from-slate-900 via-slate-800 to-emerald-900',
+        accentIcon: 'dribbble',
+        amenities: ['Хувцас солих өрөө', 'Шүршүүр', 'Зогсоол', 'Ус / Ундаа'],
+        bookedSlots: {
+          'Өнөөдөр': ['14:00 - 15:00', '18:00 - 19:00', '19:00 - 20:00'],
+          'Маргааш': ['16:00 - 17:00'],
+          'Нөгөөдөр': ['12:00 - 13:00']
+        }
+      },
+      {
+        id: 'hall-2',
+        name: 'Зайсан Скүэр Волейбол Төв',
+        sport: 'Волейбол',
+        district: 'ХУД, Зайсан',
+        rating: 4.8,
+        reviews: 94,
+        pricePerHour: 70000,
+        badge: 'Шинэ шал',
+        gradient: 'from-indigo-950 via-slate-900 to-cyan-900',
+        accentIcon: 'circle-dot',
+        amenities: ['Хувцас солих өрөө', 'Шүршүүр', 'Онооны самбар'],
+        bookedSlots: {
+          'Өнөөдөр': ['12:00 - 13:00', '20:00 - 21:00'],
+          'Маргааш': ['18:00 - 19:00', '19:00 - 20:00'],
+          'Нөгөөдөр': []
+        }
+      },
+      {
+        id: 'hall-3',
+        name: 'Улаанбаатар Футзал Ордон',
+        sport: 'Футзал',
+        district: 'СБД, 1-р хороо',
+        rating: 4.7,
+        reviews: 156,
+        pricePerHour: 95000,
+        badge: 'FIFA стандарт',
+        gradient: 'from-emerald-950 via-slate-900 to-teal-900',
+        accentIcon: 'trophy',
+        amenities: ['Хувцас солих өрөө', 'Шүршүүр', 'Зогсоол', 'Бөмбөг олгоно'],
+        bookedSlots: {
+          'Өнөөдөр': ['16:00 - 17:00', '18:00 - 19:00', '21:00 - 22:00'],
+          'Маргааш': ['20:00 - 21:00'],
+          'Нөгөөдөр': ['18:00 - 19:00']
+        }
+      },
+      {
+        id: 'hall-4',
+        name: 'Тэнгис Теннис Клуб',
+        sport: 'Теннис',
+        district: 'ЧД, 4-р хороо',
+        rating: 4.9,
+        reviews: 63,
+        pricePerHour: 60000,
+        badge: 'Дотор талбай',
+        gradient: 'from-amber-950 via-slate-900 to-orange-900',
+        accentIcon: 'sparkles',
+        amenities: ['Ракет түрээс', 'Хувцас солих өрөө', 'Зогсоол'],
+        bookedSlots: {
+          'Өнөөдөр': ['10:00 - 11:00', '18:00 - 19:00'],
+          'Маргааш': [],
+          'Нөгөөдөр': ['14:00 - 15:00']
+        }
+      }
+    ];
+
+    const allTimeSlots = [
+      '10:00 - 11:00',
+      '12:00 - 13:00',
+      '14:00 - 15:00',
+      '16:00 - 17:00',
+      '18:00 - 19:00',
+      '19:00 - 20:00',
+      '20:00 - 21:00',
+      '21:00 - 22:00'
+    ];
+
+    const datesList = [
+      { key: 'Өнөөдөр', dayNum: '04', month: '12-р сар' },
+      { key: 'Маргааш', dayNum: '05', month: '12-р сар' },
+      { key: 'Нөгөөдөр', dayNum: '06', month: '12-р сар' }
+    ];
+
+    let state = {
+      screen: 'home', // 'home' | 'detail' | 'checkout' | 'success' | 'bookings' | 'profile'
+      searchQuery: '',
+      selectedCategory: 'Бүгд',
+      halls: JSON.parse(JSON.stringify(initialHalls)),
+      selectedHallId: null,
+      selectedDate: 'Өнөөдөр',
+      selectedSlots: [],
+      selectedPayment: 'QPay',
+      showWireframeLabels: false,
+      lastCreatedBooking: null,
+      bookings: [
+        {
+          id: 'SZ-2041',
+          hallId: 'hall-1',
+          hallName: 'Олимп Арена Спорт Заал',
+          sport: 'Сагсан бөмбөг',
+          district: 'БЗД, 13-р хороолол',
+          date: 'Өнөөдөр',
+          slots: ['18:00 - 19:00'],
+          totalPrice: 85000,
+          paymentMethod: 'QPay',
+          status: 'Баталгаажсан'
+        }
+      ]
+    };
+
+    // Format Tugrik currency
+    function formatMNT(amount) {
+      return amount.toLocaleString('en-US') + '₮';
+    }
+
+    // Show toast notification inside phone
+    let toastTimeout;
+    function showToast(message, isWarning = false) {
+      const toast = document.getElementById('phone-toast');
+      const text = document.getElementById('toast-text');
+      const iconWrap = document.getElementById('toast-icon');
+
+      text.textContent = message;
+      if (isWarning) {
+        iconWrap.className = 'w-5 h-5 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0';
+        iconWrap.innerHTML = '<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>';
+      } else {
+        iconWrap.className = 'w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
+        iconWrap.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
+      }
+
+      lucide.createIcons();
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    // ==========================================
+    // 2. NAVIGATION & ACTIONS
+    // ==========================================
+    function navigateTo(screenName) {
+      state.screen = screenName;
+      render();
+      document.getElementById('app-viewport').scrollTop = 0;
+    }
+
+    function openHallDetail(hallId) {
+      state.selectedHallId = hallId;
+      state.selectedDate = 'Өнөөдөр';
+      state.selectedSlots = [];
+      navigateTo('detail');
+    }
+
+    function setCategory(cat) {
+      state.selectedCategory = cat;
+      render();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      renderHallsListOnly();
+    }
+
+    function selectDate(dateKey) {
+      state.selectedDate = dateKey;
+      state.selectedSlots = [];
+      render();
+    }
+
+    function toggleTimeSlot(slot) {
+      const hall = state.halls.find(h => h.id === state.selectedHallId);
+      const booked = hall.bookedSlots[state.selectedDate] || [];
+      if (booked.includes(slot)) return;
+
+      const idx = state.selectedSlots.indexOf(slot);
+      if (idx > -1) {
+        state.selectedSlots.splice(idx, 1);
+      } else {
+        state.selectedSlots.push(slot);
+        state.selectedSlots.sort();
+      }
+      render();
+    }
+
+    function proceedToCheckout() {
+      if (state.selectedSlots.length === 0) {
+        showToast('Та дор хаяж 1 цаг сонгоно уу!', true);
+        return;
+      }
+      navigateTo('checkout');
+    }
+
+    function selectPaymentMethod(method) {
+      state.selectedPayment = method;
+      render();
+    }
+
+    function confirmPayment() {
+      const hall = state.halls.find(h => h.id === state.selectedHallId);
+      if (!hall || state.selectedSlots.length === 0) return;
+
+      // Mark slots as booked in hall data
+      if (!hall.bookedSlots[state.selectedDate]) {
+        hall.bookedSlots[state.selectedDate] = [];
+      }
+      hall.bookedSlots[state.selectedDate].push(...state.selectedSlots);
+
+      const total = hall.pricePerHour * state.selectedSlots.length;
+      const randomCode = 'SZ-' + Math.floor(1000 + Math.random() * 9000);
+
+      const newBooking = {
+        id: randomCode,
+        hallId: hall.id,
+        hallName: hall.name,
+        sport: hall.sport,
+        district: hall.district,
+        date: state.selectedDate,
+        slots: [...state.selectedSlots],
+        totalPrice: total,
+        paymentMethod: state.selectedPayment,
+        status: 'Баталгаажсан'
+      };
+
+      state.bookings.unshift(newBooking);
+      state.lastCreatedBooking = newBooking;
+      state.selectedSlots = [];
+
+      navigateTo('success');
+      showToast('Захиалга амжилттай баталгаажлаа!');
+    }
+
+    function cancelBooking(bookingId) {
+      const bookingIndex = state.bookings.findIndex(b => b.id === bookingId);
+      if (bookingIndex === -1) return;
+
+      const booking = state.bookings[bookingIndex];
+      // Free up the slots in the hall
+      const hall = state.halls.find(h => h.id === booking.hallId);
+      if (hall && hall.bookedSlots[booking.date]) {
+        hall.bookedSlots[booking.date] = hall.bookedSlots[booking.date].filter(
+          slot => !booking.slots.includes(slot)
+        );
+      }
+
+      state.bookings.splice(bookingIndex, 1);
+      render();
+      showToast('Захиалга цуцлагдаж, цаг сул боллоо.', true);
+    }
+
+    function toggleWireframeOverlay() {
+      state.showWireframeLabels = !state.showWireframeLabels;
+      render();
+    }
+
+    function toggleFlowModal() {
+      const modal = document.getElementById('flow-modal');
+      modal.classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function resetPrototype() {
+      state.halls = JSON.parse(JSON.stringify(initialHalls));
+      state.selectedCategory = 'Бүгд';
+      state.searchQuery = '';
+      state.selectedSlots = [];
+      state.selectedDate = 'Өнөөдөр';
+      state.bookings = [
+        {
+          id: 'SZ-2041',
+          hallId: 'hall-1',
+          hallName: 'Олимп Арена Спорт Заал',
+          sport: 'Сагсан бөмбөг',
+          district: 'БЗД, 13-р хороолол',
+          date: 'Өнөөдөр',
+          slots: ['18:00 - 19:00'],
+          totalPrice: 85000,
+          paymentMethod: 'QPay',
+          status: 'Баталгаажсан'
+        }
+      ];
+      navigateTo('home');
+      showToast('Прототайп анхны төлөвт орлоо');
+    }
+
+    // ==========================================
+    // 3. SCREEN RENDERERS
+    // ==========================================
+    function getFilteredHalls() {
+      return state.halls.filter(hall => {
+        const matchesCat = state.selectedCategory === 'Бүгд' || hall.sport === state.selectedCategory;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          hall.name.toLowerCase().includes(q) ||
+          hall.district.toLowerCase().includes(q) ||
+          hall.sport.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function renderHallCardsHTML() {
+      const filtered = getFilteredHalls();
+      if (filtered.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/70">
+            <div class="w-11 h-11 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+              <i data-lucide="search-x" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-700">Илэрц олдсонгүй</p>
+            <p class="text-[11px] text-slate-400 mt-1">Өөр түлхүүр үг эсвэл төрлөөр хайгаад үзээрэй.</p>
+          </div>
+        `;
+      }
+
+      return filtered.map(hall => {
+        const bookedToday = (hall.bookedSlots['Өнөөдөр'] || []).length;
+        const availableCount = allTimeSlots.length - bookedToday;
+
+        return `
+          <div onclick="openHallDetail('${hall.id}')" class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:border-emerald-400 transition cursor-pointer">
+            <!-- Visual Court Header -->
+            <div class="relative h-28 bg-gradient-to-br ${hall.gradient} p-3.5 flex flex-col justify-between overflow-hidden">
+              <!-- Decorative Court Lines -->
+              <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full border-2 border-white/15"></div>
+              <div class="absolute right-8 -top-4 w-20 h-20 rounded-full border border-white/10"></div>
+              
+              <div class="flex items-center justify-between z-10">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold">
+                  ${hall.sport}
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                  Өнөөдөр ${availableCount} сул цаг
+                </span>
+              </div>
+
+              <div class="flex items-end justify-between z-10">
+                <div>
+                  <h3 class="text-white font-bold text-sm leading-tight">${hall.name}</h3>
+                  <p class="text-slate-300 text-[11px] flex items-center gap-1 mt-0.5">
+                    <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i>
+                    ${hall.district}
+                  </p>
+                </div>
+                <div class="w-9 h-9 rounded-2xl bg-white/10 backdrop-blur-md text-emerald-300 flex items-center justify-center">
+                  <i data-lucide="${hall.accentIcon}" class="w-5 h-5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-1 text-xs font-bold text-slate-800">
+                  <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
+                  <span>${hall.rating}</span>
+                  <span class="text-slate-400 font-normal text-[11px]">(${hall.reviews})</span>
+                </div>
+                <p class="text-xs font-extrabold text-emerald-700 mt-0.5">
+                  ${formatMNT(hall.pricePerHour)} <span class="text-[10px] font-normal text-slate-400">/ цаг</span>
+                </p>
+              </div>
+
+              <button class="px-3.5 py-2 rounded-xl bg-slate-900 group-hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm">
+                <span>Цаг харах</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHallsListOnly() {
+      const container = document.getElementById('halls-list-container');
+      if (container) {
+        container.innerHTML = renderHallCardsHTML();
+        lucide.createIcons();
+      }
+    }
+
+    function renderHomeScreen() {
+      const categories = ['Бүгд', 'Сагсан бөмбөг', 'Волейбол', 'Футзал', 'Теннис'];
+
+      return `
+        <div class="animate-screen pb-5">
+          <!-- Dark Athletic Header -->
+          <div class="bg-slate-900 text-white px-5 pt-3 pb-6 rounded-b-[30px] shadow-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-400 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i>
+                  Улаанбаатар хот
+                </p>
+                <h2 class="text-base font-extrabold tracking-tight mt-0.5">Сайн уу, Хосбаяр 👋</h2>
+              </div>
+              <button onclick="showToast('Танд 1 баталгаажсан захиалга байна')" class="relative w-9 h-9 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 hover:bg-slate-700 transition">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-orange-500"></span>
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="mt-4 relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="text"
+                value="${state.searchQuery}"
+                oninput="handleSearch(this.value)"
+                placeholder="Заалны нэр, дүүрэг хайх..."
+                class="w-full bg-slate-800/90 border border-slate-700/80 text-white placeholder-slate-400 text-xs rounded-2xl pl-10 pr-4 py-3 focus:outline-none focus:border-emerald-500 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Sport Categories -->
+          <div class="px-4 mt-4">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${categories.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                  <button onclick="setCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+                    active
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-100'
+                  }">
+                    ${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Halls List -->
+          <div class="px-4 mt-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Боломжит спорт заалууд</h3>
+              <span class="text-[11px] font-semibold text-emerald-600">${getFilteredHalls().length} заал</span>
+            </div>
+
+            <div id="halls-list-container" class="space-y-3.5">
+              ${renderHallCardsHTML()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDetailScreen() {
+      const hall = state.halls.find(h => h.id === state.selectedHallId);
+      if (!hall) return renderHomeScreen();
+
+      const bookedForDate = hall.bookedSlots[state.selectedDate] || [];
+      const totalAmount = hall.pricePerHour * state.selectedSlots.length;
+
+      return `
+        <div class="animate-screen flex flex-col min-h-full bg-slate-50">
+          <!-- Top Hero Banner -->
+          <div class="bg-gradient-to-br ${hall.gradient} text-white px-4 pt-3 pb-5 rounded-b-[28px] shadow-md">
+            <div class="flex items-center justify-between">
+              <button onclick="navigateTo('home')" class="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold">${hall.sport}</span>
+              <button onclick="showToast('Дуртай зааланд хадгаллаа')" class="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-center gap-1.5 text-amber-300 text-xs font-bold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-300"></i>
+                <span>${hall.rating}</span>
+                <span class="text-slate-300 font-normal">(${hall.reviews} сэтгэгдэл)</span>
+              </div>
+              <h2 class="text-lg font-extrabold mt-0.5 leading-snug">${hall.name}</h2>
+              <p class="text-xs text-slate-300 flex items-center gap-1 mt-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i>
+                ${hall.district}
+              </p>
+            </div>
+          </div>
+
+          <!-- Content Body -->
+          <div class="p-4 space-y-4 flex-1">
+            <!-- Amenities -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-800 mb-2">Заалны нөхцөл ба давуу тал</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${hall.amenities.map(item => `
+                  <span class="px-2.5 py-1 rounded-xl bg-white border border-slate-200/80 text-[11px] font-medium text-slate-700 flex items-center gap-1">
+                    <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500"></i>
+                    ${item}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Date Selector -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-800 mb-2">1. Өдөр сонгох</h3>
+              <div class="grid grid-cols-3 gap-2">
+                ${datesList.map(d => {
+                  const isSelected = state.selectedDate === d.key;
+                  return `
+                    <button onclick="selectDate('${d.key}')" class="p-2.5 rounded-2xl border text-center transition ${
+                      isSelected
+                        ? 'bg-slate-900 border-slate-900 text-white shadow-sm'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400'
+                    }">
+                      <p class="text-[10px] ${isSelected ? 'text-emerald-400' : 'text-slate-400'} font-semibold">${d.key}</p>
+                      <p class="text-sm font-extrabold mt-0.5">${d.dayNum}</p>
+                      <p class="text-[10px] opacity-80">${d.month}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Time Slots Grid -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-800">2. Цаг сонгох (Олон цаг сонгох боломжтой)</h3>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex items-center gap-3 text-[10px] text-slate-500 mb-2.5">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-white border border-slate-300 inline-block"></span> Сул</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span> Сонгосон</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></span> Захиалагдсан</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                ${allTimeSlots.map(slot => {
+                  const isBooked = bookedForDate.includes(slot);
+                  const isSelected = state.selectedSlots.includes(slot);
+
+                  if (isBooked) {
+                    return `
+                      <div class="py-2.5 px-3 rounded-xl bg-slate-200/70 border border-slate-200 text-slate-400 text-xs font-semibold flex items-center justify-between cursor-not-allowed">
+                        <span class="line-through">${slot}</span>
+                        <span class="text-[9px] uppercase font-bold">Дүүрсэн</span>
+                      </div>
+                    `;
+                  }
+
+                  return `
+                    <button onclick="toggleTimeSlot('${slot}')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-between transition ${
+                      isSelected
+                        ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                        : 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500'
+                    }">
+                      <span>${slot}</span>
+                      ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : '<span class="text-[10px] text-emerald-600 font-semibold">Сул</span>'}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Checkout Bar -->
+          <div class="sticky bottom-0 bg-white border-t border-slate-200 p-4 flex items-center justify-between gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+            <div>
+              <p class="text-[11px] text-slate-500">
+                ${state.selectedSlots.length > 0 ? `${state.selectedSlots.length} цаг сонгосон` : 'Цаг сонгоогүй байна'}
+              </p>
+              <p class="text-base font-extrabold text-slate-900">${formatMNT(totalAmount)}</p>
+            </div>
+
+            <button onclick="proceedToCheckout()" class="px-5 py-3 rounded-2xl font-bold text-xs transition flex items-center gap-1.5 shadow-md ${
+              state.selectedSlots.length > 0
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                : 'bg-slate-200 text-slate-500'
+            }">
+              <span>Үргэлжлүүлэх</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheckoutScreen() {
+      const hall = state.halls.find(h => h.id === state.selectedHallId);
+      if (!hall) return renderHomeScreen();
+
+      const total = hall.pricePerHour * state.selectedSlots.length;
+      const payments = [
+        { id: 'QPay', label: 'QPay Хэтэвч', desc: 'Бүх банкны апп-аар уншуулах', color: 'bg-blue-600' },
+        { id: 'Toki', label: 'Toki Pay', desc: 'Хурдан хялбар төлбөр', color: 'bg-amber-500' },
+        { id: 'SocialPay', label: 'SocialPay', desc: 'Голомт банкны дижитал хэтэвч', color: 'bg-indigo-600' },
+        { id: 'Карт', label: 'Банкны карт', desc: 'Visa / MasterCard / ₮ карт', color: 'bg-slate-800' }
+      ];
+
+      return `
+        <div class="animate-screen flex flex-col min-h-full bg-slate-50">
+          <!-- Header -->
+          <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center gap-3 sticky top-0 z-10">
+            <button onclick="navigateTo('detail')" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <h2 class="text-sm font-extrabold text-slate-900">Захиалга баталгаажуулах</h2>
+          </div>
+
+          <div class="p-4 space-y-4 flex-1">
+            <!-- Summary Card -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">${hall.sport}</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${hall.name}</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${hall.district}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-500">Өдөр:</span>
+                  <span class="font-bold text-slate-800">${state.selectedDate}</span>
+                </div>
+                <div class="flex justify-between items-start">
+                  <span class="text-slate-500">Сонгосон цаг:</span>
+                  <div class="text-right space-y-1">
+                    ${state.selectedSlots.map(s => `<div class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg">${s}</div>`).join('')}
+                  </div>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-slate-100">
+                  <span class="text-slate-500">1 цагийн үнэ:</span>
+                  <span class="font-semibold text-slate-700">${formatMNT(hall.pricePerHour)} × ${state.selectedSlots.length}</span>
+                </div>
+                <div class="flex justify-between text-sm pt-1">
+                  <span class="font-bold text-slate-900">Нийт төлөх дүн:</span>
+                  <span class="font-extrabold text-emerald-600">${formatMNT(total)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-800 mb-2">Төлбөрийн хэлбэр сонгох</h3>
+              <div class="space-y-2">
+                ${payments.map(p => {
+                  const selected = state.selectedPayment === p.id;
+                  return `
+                    <button onclick="selectPaymentMethod('${p.id}')" class="w-full p-3 rounded-2xl border bg-white flex items-center justify-between transition text-left ${
+                      selected ? 'border-emerald-600 ring-2 ring-emerald-500/20' : 'border-slate-200 hover:border-slate-300'
+                    }">
+                      <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl ${p.color} text-white font-extrabold text-xs flex items-center justify-center">
+                          ${p.id.slice(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                          <p class="text-xs font-bold text-slate-900">${p.label}</p>
+                          <p class="text-[10px] text-slate-400">${p.desc}</p>
+                        </div>
+                      </div>
+                      <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selected ? 'border-emerald-600' : 'border-slate-300'
+                      }">
+                        ${selected ? '<div class="w-2.5 h-2.5 rounded-full bg-emerald-600"></div>' : ''}
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirm Pay Button -->
+          <div class="p-4 bg-white border-t border-slate-200">
+            <button onclick="confirmPayment()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>${formatMNT(total)} Төлөх & Баталгаажуулах</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSuccessScreen() {
+      const b = state.lastCreatedBooking;
+      if (!b) return renderHomeScreen();
+
+      return `
+        <div class="animate-screen p-5 flex flex-col items-center justify-center min-h-full text-center bg-white">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3 animate-pop">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+
+          <h2 class="text-lg font-extrabold text-slate-900">Захиалга баталгаажлаа!</h2>
+          <p class="text-xs text-slate-500 mt-1 max-w-[260px]">
+            Та заал руу орохдоо доорх захиалгын код эсвэл QR кодыг шалгуулаарай.
+          </p>
+
+          <!-- Ticket Card -->
+          <div class="w-full mt-5 bg-slate-50 rounded-3xl p-4 border border-dashed border-slate-300 text-left space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <div>
+                <p class="text-[10px] text-slate-400 uppercase font-bold">Захиалгын дугаар</p>
+                <p class="text-base font-extrabold text-emerald-700">#${b.id}</p>
+              </div>
+              <!-- Simulated QR Icon Box -->
+              <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-800">
+                <i data-lucide="qr-code" class="w-8 h-8"></i>
+              </div>
+            </div>
+
+            <div class="text-xs space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Заал:</span>
+                <span class="font-bold text-slate-900">${b.hallName}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Өдөр:</span>
+                <span class="font-bold text-slate-800">${b.date}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Цаг:</span>
+                <span class="font-bold text-emerald-700">${b.slots.join(', ')}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Төлсөн дүн:</span>
+                <span class="font-extrabold text-slate-900">${formatMNT(b.totalPrice)} (${b.paymentMethod})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full mt-6 space-y-2.5">
+            <button onclick="navigateTo('bookings')" class="w-full py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+              Миний захиалга хэсэг рүү очих
+            </button>
+            <button onclick="navigateTo('home')" class="w-full py-3 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+              Нүүр хуудас руу буцах
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBookingsScreen() {
+      return `
+        <div class="animate-screen p-4 space-y-4">
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Миний захиалгууд</h2>
+              <p class="text-[11px] text-slate-500">Идэвхтэй болон баталгаажсан цагууд</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              Нийт: ${state.bookings.length}
+            </span>
+          </div>
+
+          ${
+            state.bookings.length === 0
+              ? `
+                <div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80 mt-6">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="calendar-x" class="w-6 h-6"></i>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-800">Одоогоор захиалга алга</h3>
+                  <p class="text-xs text-slate-400 mt-1">Нүүр хуудаснаас хүссэн спорт заалаа сонгон цаг захиалаарай.</p>
+                  <button onclick="navigateTo('home')" class="mt-4 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                    Заал хайх
+                  </button>
+                </div>
+              `
+              : state.bookings.map(b => `
+                <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold text-slate-400">#${b.id}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                          ${b.status}
+                        </span>
+                      </div>
+                      <h3 class="text-sm font-extrabold text-slate-900 mt-1">${b.hallName}</h3>
+                      <p class="text-[11px] text-slate-500">${b.district}</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                      <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    </div>
+                  </div>
+
+                  <div class="bg-slate-50 rounded-2xl p-2.5 flex items-center justify-between text-xs">
+                    <div>
+                      <p class="text-[10px] text-slate-400">Өдөр & Цаг</p>
+                      <p class="font-bold text-slate-800">${b.date} • ${b.slots.join(', ')}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-[10px] text-slate-400">Төлбөр</p>
+                      <p class="font-extrabold text-emerald-700">${formatMNT(b.totalPrice)}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-slate-400">Төлсөн: ${b.paymentMethod}</span>
+                    <button onclick="cancelBooking('${b.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition flex items-center gap-1">
+                      <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                      <span>Захиалга цуцлах</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('')
+          }
+        </div>
+      `;
+    }
+
+    function renderProfileScreen() {
+      return `
+        <div class="animate-screen p-4 space-y-4">
+          <!-- Profile Card -->
+          <div class="bg-slate-900 text-white rounded-3xl p-5 flex items-center gap-3.5 shadow-md">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0">
+              ЧХ
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold">Ч. Хосбаяр</h2>
+              <p class="text-xs text-slate-300">Оюутан • Сагсан бөмбөг сонирхогч</p>
+              <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 text-[10px] font-semibold">
+                Баталгаажсан хэрэглэгч
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <p class="text-[11px] text-slate-400">Идэвхтэй захиалга</p>
+              <p class="text-lg font-extrabold text-slate-900 mt-0.5">${state.bookings.length} удаа</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <p class="text-[11px] text-slate-400">Дуртай төрөл</p>
+              <p class="text-sm font-extrabold text-emerald-600 mt-1">Сагсан бөмбөг 🏀</p>
+            </div>
+          </div>
+
+          <!-- Prototype Settings for Assignment Presentation -->
+          <div class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3">
+            <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Бие даалт / Прототайп тохиргоо</h3>
+            
+            <div class="flex items-center justify-between py-1">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Дэлгэцийн ID харуулах</p>
+                <p class="text-[10px] text-slate-400">Дээд хэсэгт дэлгэцийн код харагдана</p>
+              </div>
+              <button onclick="toggleWireframeOverlay()" class="w-11 h-6 rounded-full transition p-0.5 ${
+                state.showWireframeLabels ? 'bg-emerald-600' : 'bg-slate-300'
+              }">
+                <div class="w-5 h-5 rounded-full bg-white shadow transform transition ${
+                  state.showWireframeLabels ? 'translate-x-5' : 'translate-x-0'
+                }"></div>
+              </button>
+            </div>
+
+            <button onclick="toggleFlowModal()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition">
+              <span>Системийн урсгал (User Flow) харах</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 4. MAIN RENDER ORCHESTRATOR
+    // ==========================================
+    function render() {
+      const viewport = document.getElementById('app-viewport');
+      const bottomNav = document.getElementById('bottom-nav');
+      const wireframeBanner = document.getElementById('wireframe-banner');
+      const screenLabel = document.getElementById('current-screen-label');
+      const bookingBadge = document.getElementById('booking-badge');
+
+      // Update booking count badge
+      if (state.bookings.length > 0) {
+        bookingBadge.textContent = state.bookings.length;
+        bookingBadge.classList.remove('hidden');
+      } else {
+        bookingBadge.classList.add('hidden');
+      }
+
+      // Wireframe label toggle
+      const screenCodeMap = {
+        home: '01_HOME_DISCOVERY',
+        detail: '02_HALL_DETAIL_SLOTS',
+        checkout: '03_PAYMENT_CHECKOUT',
+        success: '04_BOOKING_CONFIRMED',
+        bookings: '05_MY_BOOKINGS_LIST',
+        profile: '06_USER_PROFILE'
+      };
+      screenLabel.textContent = screenCodeMap[state.screen] || '01_HOME';
+      if (state.showWireframeLabels) {
+        wireframeBanner.classList.remove('hidden');
+      } else {
+        wireframeBanner.classList.add('hidden');
+      }
+
+      // Render active screen
+      switch (state.screen) {
+        case 'home':
+          viewport.innerHTML = renderHomeScreen();
+          bottomNav.classList.remove('hidden');
+          break;
+        case 'detail':
+          viewport.innerHTML = renderDetailScreen();
+          bottomNav.classList.add('hidden');
+          break;
+        case 'checkout':
+          viewport.innerHTML = renderCheckoutScreen();
+          bottomNav.classList.add('hidden');
+          break;
+        case 'success':
+          viewport.innerHTML = renderSuccessScreen();
+          bottomNav.classList.add('hidden');
+          break;
+        case 'bookings':
+          viewport.innerHTML = renderBookingsScreen();
+          bottomNav.classList.remove('hidden');
+          break;
+        case 'profile':
+          viewport.innerHTML = renderProfileScreen();
+          bottomNav.classList.remove('hidden');
+          break;
+      }
+
+      // Update active state on bottom navigation tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        if (tab === state.screen) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-emerald-600');
+        } else {
+          btn.classList.remove('text-emerald-600');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
